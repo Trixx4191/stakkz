@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>STAKKZ — Find a Boutique</title>
+<link rel="stylesheet" href="css/base.css"/>
+<style>
+.stores-hero {
+  height: 340px; background: var(--black); position: relative;
+  overflow: hidden; display: flex; align-items: flex-end;
+}
+.stores-hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 60% 40%, #1c1812 0%, #0a0a0a 70%);
+}
+.stores-hero-geo { position: absolute; right: 0; top: 0; width: 50%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.stores-hero-content { position: relative; z-index: 1; padding: 52px 64px; color: var(--white); }
+.stores-kicker { font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+.stores-title { font-family: var(--font-display); font-size: clamp(44px,7vw,88px); font-weight: 300; line-height: 0.9; }
+
+/* SEARCH BAR */
+.stores-search-bar {
+  background: var(--white); border-bottom: 1px solid var(--border);
+  padding: 28px 64px; display: flex; align-items: center; gap: 20px;
+}
+.stores-search-wrap { position: relative; flex: 1; max-width: 480px; }
+.stores-search-wrap svg {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  width: 16px; height: 16px; stroke: var(--mid); fill: none; stroke-width: 1.5;
+}
+.stores-search-wrap input {
+  width: 100%; padding: 12px 14px 12px 42px; border: 1px solid var(--border);
+  font-family: var(--font-body); font-size: 13px; letter-spacing: 0.04em;
+  outline: none; transition: border-color 0.2s; background: var(--cream);
+}
+.stores-search-wrap input:focus { border-color: var(--black); background: var(--white); }
+.stores-filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.pill {
+  padding: 8px 18px; border: 1px solid var(--border); background: transparent;
+  font-family: var(--font-body); font-size: 10px; letter-spacing: 0.14em;
+  text-transform: uppercase; cursor: pointer; transition: all 0.2s;
+}
+.pill.active, .pill:hover { background: var(--black); color: var(--white); border-color: var(--black); }
+
+/* LAYOUT */
+.stores-layout { display: grid; grid-template-columns: 400px 1fr; min-height: 70vh; }
+
+/* STORE LIST */
+.stores-list-panel {
+  border-right: 1px solid var(--border); overflow-y: auto;
+  max-height: calc(100vh - 340px - 88px); position: sticky; top: var(--nav-h);
+}
+.region-hd {
+  padding: 20px 28px 12px; font-size: 9px; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--mid); font-weight: 500;
+  border-bottom: 1px solid var(--border); background: var(--cream);
+  position: sticky; top: 0; z-index: 10;
+}
+.store-card {
+  padding: 22px 28px; border-bottom: 1px solid var(--border);
+  cursor: pointer; transition: background 0.15s; position: relative;
+}
+.store-card:hover, .store-card.active { background: var(--cream); }
+.store-card.active::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 3px; background: var(--gold);
+}
+.store-name { font-family: var(--font-display); font-size: 18px; font-weight: 400; margin-bottom: 4px; }
+.store-address { font-size: 11px; letter-spacing: 0.04em; color: var(--mid); margin-bottom: 10px; line-height: 1.6; }
+.store-meta { display: flex; gap: 16px; }
+.store-status { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
+.store-status.open { color: #107c10; }
+.store-status.closed { color: var(--red); }
+.store-hours { font-size: 10px; letter-spacing: 0.06em; color: var(--mid); }
+.store-tags { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+.store-tag {
+  padding: 3px 8px; border: 1px solid var(--border);
+  font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mid);
+}
+.store-actions { display: flex; gap: 12px; margin-top: 14px; }
+.store-actions a {
+  font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--black); border-bottom: 1px solid var(--black);
+  padding-bottom: 2px; transition: color 0.2s;
+}
+.store-actions a:hover { color: var(--gold); border-color: var(--gold); }
+
+/* MAP PANEL */
+.map-panel {
+  position: sticky; top: var(--nav-h);
+  height: calc(100vh - var(--nav-h));
+  background: var(--cream); display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.map-placeholder {
+  flex: 1; position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #f0ece5 0%, #e4e0d8 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.map-grid {
+  position: absolute; inset: 0; opacity: 0.3;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+.map-pins { position: absolute; inset: 0; }
+.map-pin {
+  position: absolute; transform: translate(-50%, -100%);
+  cursor: pointer; transition: transform 0.2s;
+}
+.map-pin:hover { transform: translate(-50%, -100%) scale(1.2); }
+.map-pin svg { width: 28px; height: 36px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
+.map-pin-label {
+  position: absolute; bottom: -24px; left: 50%; transform: translateX(-50%);
+  white-space: nowrap; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+  background: var(--black); color: var(--white); padding: 3px 8px;
+}
+.map-watermark {
+  font-family: var(--font-display); font-size: 160px; font-weight: 300;
+  color: rgba(184,154,94,0.06); pointer-events: none; user-select: none;
+  line-height: 1; letter-spacing: -0.02em;
+}
+
+/* SELECTED STORE PANEL */
+.selected-store-panel {
+  border-top: 1px solid var(--border); padding: 24px 28px;
+  background: var(--white); display: none;
+}
+.selected-store-panel.visible { display: block; }
+.sel-store-name { font-family: var(--font-display); font-size: 22px; font-weight: 400; margin-bottom: 4px; }
+.sel-store-addr { font-size: 11px; color: var(--mid); letter-spacing: 0.04em; line-height: 1.6; margin-bottom: 14px; }
+.sel-store-hours { display: grid; grid-template-columns: auto 1fr; gap: 4px 24px; font-size: 11px; letter-spacing: 0.04em; }
+.sel-store-hours .day { color: var(--mid); }
+.sel-store-btns { display: flex; gap: 12px; margin-top: 18px; }
+
+/* SERVICES */
+.services-section { padding: 80px; background: var(--white); border-top: 1px solid var(--border); }
+.services-section h2 { font-family: var(--font-display); font-size: clamp(32px,4vw,52px); font-weight: 300; margin-bottom: 48px; }
+.services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.service-item { padding: 32px 28px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.service-item:nth-child(4n) { border-right: none; }
+.service-icon { color: var(--gold); margin-bottom: 16px; }
+.service-icon svg { width: 28px; height: 28px; stroke: currentColor; fill: none; stroke-width: 1.2; }
+.service-h { font-family: var(--font-display); font-size: 20px; font-weight: 400; margin-bottom: 8px; }
+.service-p { font-size: 12px; color: var(--mid); letter-spacing: 0.04em; line-height: 1.8; }
+
+@media (max-width: 1024px) {
+  .stores-layout { grid-template-columns: 340px 1fr; }
+}
+@media (max-width: 768px) {
+  .stores-layout { grid-template-columns: 1fr; }
+  .map-panel { height: 340px; position: relative; top: auto; }
+  .stores-list-panel { max-height: none; position: static; }
+  .stores-search-bar { padding: 20px 24px; flex-direction: column; align-items: flex-start; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .services-section { padding: 48px 24px; }
+  .stores-hero-content { padding: 32px 32px; }
+}
+</style>
+</head>
+<body>
+
+<div class="search-overlay" id="searchOverlay"><button class="overlay-close" onclick="closeSearch()">×</button><input type="text" placeholder="Search Stakkz…"/><p class="search-hint">⌘K · Esc to close</p></div>
+<div class="cart-backdrop" id="cartBackdrop" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer"><div class="cart-hd"><h3>Shopping Bag <span class="cart-count">(0)</span></h3><button style="background:none;border:none;font-size:22px;cursor:pointer" onclick="closeCart()">×</button></div><div class="cart-body" id="cartBody"></div><div class="cart-foot" id="cartFoot"></div></div>
+<div class="toast" id="toast"></div>
+
+<div class="top-strip">
+  <div class="ts-links"><a href="#">Careers</a><a href="#">Press</a></div>
+  <div class="ts-center">Personal styling available — <span>Book an appointment</span></div>
+  <div class="ts-links"><a href="#">EN / USD</a><a href="account.html">Sign In</a></div>
+</div>
+
+<nav class="primary-nav">
+  <div class="nav-gender"><a href="shop-women.html">Woman</a><a href="shop-men.html">Man</a><a href="#">Kids</a></div>
+  <a class="nav-logo" href="index.html">Stakkz</a>
+  <div class="nav-actions">
+    <button class="nav-btn" onclick="openSearch()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+    <button class="nav-btn" onclick="openCart()" style="position:relative"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span class="nav-badge cart-badge" style="display:none">0</span></button>
+  </div>
+</nav>
+
+<div class="breadcrumb"><a href="index.html">Home</a><span>›</span><span class="current">Find a Boutique</span></div>
+
+<div class="stores-hero">
+  <div class="stores-hero-bg"></div>
+  <div class="stores-hero-geo">
+    <svg width="100%" height="100%" viewBox="0 0 500 340" fill="none" preserveAspectRatio="xMidYMid meet">
+      <circle cx="250" cy="170" r="200" stroke="rgba(184,154,94,0.07)" stroke-width="1"/>
+      <circle cx="250" cy="170" r="140" stroke="rgba(184,154,94,0.08)" stroke-width="1"/>
+      <circle cx="250" cy="170" r="80"  stroke="rgba(184,154,94,0.1)"  stroke-width="1"/>
+      <line x1="50" y1="170" x2="450" y2="170" stroke="rgba(184,154,94,0.05)" stroke-width="1"/>
+      <line x1="250" y1="0"   x2="250" y2="340" stroke="rgba(184,154,94,0.05)" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="stores-hero-content">
+    <p class="stores-kicker">8 Boutiques Worldwide</p>
+    <h1 class="stores-title">Find<br/>a Boutique</h1>
+  </div>
+</div>
+
+<!-- SEARCH & FILTER -->
+<div class="stores-search-bar">
+  <div class="stores-search-wrap">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" placeholder="Search by city or country…" oninput="filterStores(this.value)"/>
+  </div>
+  <div class="stores-filter-pills">
+    <button class="pill active" onclick="filterRegion('all',this)">All Regions</button>
+    <button class="pill" onclick="filterRegion('americas',this)">Americas</button>
+    <button class="pill" onclick="filterRegion('europe',this)">Europe</button>
+    <button class="pill" onclick="filterRegion('asia',this)">Asia Pacific</button>
+  </div>
+</div>
+
+<div class="stores-layout">
+  <!-- STORE LIST -->
+  <div class="stores-list-panel" id="storeList"></div>
+
+  <!-- MAP PANEL -->
+  <div class="map-panel">
+    <div class="map-placeholder">
+      <div class="map-grid"></div>
+      <div class="map-watermark">S</div>
+      <div class="map-pins" id="mapPins"></div>
+    </div>
+    <div class="selected-store-panel" id="selectedStorePanel">
+      <div id="selectedStoreContent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- IN-STORE SERVICES -->
+<div class="services-section">
+  <h2>Boutique Services</h2>
+  <div class="services-grid">
+    <div class="service-item">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <h3 class="service-h">Personal Styling</h3>
+      <p class="service-p">One-on-one appointments with our in-house stylists. Complimentary for all clients. Book online or by phone.</p>
+    </div>
+    <div class="service-item">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+      <h3 class="service-h">Gift Services</h3>
+      <p class="service-p">Complimentary gift wrapping in signature Stakkz boxes with handwritten notes for any occasion.</p>
+    </div>
+    <div class="service-item">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <h3 class="service-h">Repairs & Care</h3>
+      <p class="service-p">Lifetime repair and restoration service for all Stakkz pieces. Bring any item to any boutique worldwide.</p>
+    </div>
+    <div class="service-item">
+      <div class="service-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div>
+      <h3 class="service-h">Made-to-Order</h3>
+      <p class="service-p">Select flagship locations offer a bespoke made-to-order service for suits, outerwear, and leather goods.</p>
+    </div>
+  </div>
+</div>
+
+<!-- APPOINTMENT CTA -->
+<div style="background:var(--cream);padding:72px 80px;display:flex;justify-content:space-between;align-items:center;gap:40px;border-top:1px solid var(--border)">
+  <div>
+    <p style="font-size:9px;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:12px">Private Appointments</p>
+    <h2 style="font-family:var(--font-display);font-size:clamp(28px,3.5vw,48px);font-weight:300;margin-bottom:14px">Book a Personal<br/>Styling Session</h2>
+    <p style="font-size:13px;letter-spacing:0.05em;color:var(--mid);line-height:1.8;max-width:420px">Our stylists will help you build a wardrobe that endures. One-on-one, unhurried, with access to the full collection including pieces not displayed on the floor.</p>
+  </div>
+  <div style="flex-shrink:0">
+    <button class="btn-primary" onclick="showToast('Booking system opening…')">Book an Appointment</button>
+  </div>
+</div>
+
+<div class="newsletter"><div class="nl-text"><h4>Store Events & Exclusives</h4><p>Be the first to know about in-store events and exclusive drops.</p></div><div class="nl-form"><input type="email" placeholder="Your email"/><button onclick="showToast('Subscribed!')">Subscribe</button></div></div>
+<footer><div class="footer-grid"><div class="footer-brand"><a class="f-logo" href="index.html">Stakkz</a><p>Luxury crafted with intention.</p><div class="f-social"><a href="#">IG</a><a href="#">TW</a><a href="#">YT</a></div></div><div class="footer-col"><h5>Shop</h5><ul><li><a href="shop-men.html">Man</a></li><li><a href="shop-women.html">Woman</a></li></ul></div><div class="footer-col"><h5>Help</h5><ul><li><a href="#">FAQ</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li></ul></div><div class="footer-col"><h5>Brand</h5><ul><li><a href="about.html">About</a></li><li><a href="#">Careers</a></li></ul></div><div class="footer-col"><h5>Stores</h5><ul><li><a href="stores.html">All Locations</a></li></ul></div></div><div class="footer-divider"></div><div class="footer-bottom"><span>© 2026 Stakkz</span><div class="footer-links"><a href="#">Privacy</a><a href="#">Terms</a></div></div></footer>
+
+<script src="js/main.js"></script>
+<script>
+const STORES = [
+  { id:1, region:'americas', name:'New York — Fifth Avenue', address:'680 Fifth Avenue, 4th Floor\nNew York, NY 10019', city:'New York', country:'USA', phone:'+1 (212) 555-0180', email:'newyork@stakkz.com', status:'open', hours:{ Mon:'10:00 – 19:00', Tue:'10:00 – 19:00', Wed:'10:00 – 19:00', Thu:'10:00 – 19:00', Fri:'10:00 – 20:00', Sat:'10:00 – 20:00', Sun:'12:00 – 18:00' }, tags:['Flagship','Personal Styling','Made-to-Order'], pin:{x:'38%',y:'38%'} },
+  { id:2, region:'americas', name:'Los Angeles — Rodeo Drive', address:'264 N Rodeo Drive\nBeverly Hills, CA 90210', city:'Los Angeles', country:'USA', phone:'+1 (310) 555-0220', email:'la@stakkz.com', status:'open', hours:{ Mon:'10:00 – 18:00', Tue:'10:00 – 18:00', Wed:'10:00 – 18:00', Thu:'10:00 – 18:00', Fri:'10:00 – 19:00', Sat:'10:00 – 19:00', Sun:'11:00 – 17:00' }, tags:['Personal Styling','Gift Services'], pin:{x:'20%',y:'42%'} },
+  { id:3, region:'americas', name:'Miami — Design District', address:'140 NE 39th Street\nMiami, FL 33137', city:'Miami', country:'USA', phone:'+1 (305) 555-0190', email:'miami@stakkz.com', status:'open', hours:{ Mon:'Closed', Tue:'11:00 – 19:00', Wed:'11:00 – 19:00', Thu:'11:00 – 19:00', Fri:'11:00 – 19:00', Sat:'10:00 – 20:00', Sun:'12:00 – 18:00' }, tags:['Personal Styling','Gift Services'], pin:{x:'33%',y:'46%'} },
+  { id:4, region:'europe', name:'London — Mayfair', address:'26 New Bond Street\nLondon, W1S 2RD', city:'London', country:'United Kingdom', phone:'+44 20 7946 0180', email:'london@stakkz.com', status:'open', hours:{ Mon:'10:00 – 18:00', Tue:'10:00 – 18:00', Wed:'10:00 – 18:00', Thu:'10:00 – 19:00', Fri:'10:00 – 19:00', Sat:'10:00 – 19:00', Sun:'12:00 – 17:00' }, tags:['Flagship','Personal Styling','Repairs & Care'], pin:{x:'48%',y:'28%'} },
+  { id:5, region:'europe', name:'Paris — Saint-Honoré', address:'312 Rue Saint-Honoré\nParis, 75001', city:'Paris', country:'France', phone:'+33 1 45 55 22 10', email:'paris@stakkz.com', status:'open', hours:{ Mon:'10:30 – 19:00', Tue:'10:30 – 19:00', Wed:'10:30 – 19:00', Thu:'10:30 – 19:00', Fri:'10:30 – 19:30', Sat:'10:00 – 19:30', Sun:'Closed' }, tags:['Flagship','Made-to-Order'], pin:{x:'50%',y:'30%'} },
+  { id:6, region:'europe', name:'Milan — Montenapoleone', address:'Via Monte Napoleone 12\nMilan, 20121', city:'Milan', country:'Italy', phone:'+39 02 7600 4420', email:'milan@stakkz.com', status:'closed', hours:{ Mon:'10:00 – 19:00', Tue:'10:00 – 19:00', Wed:'10:00 – 19:00', Thu:'10:00 – 19:00', Fri:'10:00 – 19:30', Sat:'10:00 – 20:00', Sun:'Closed' }, tags:['Personal Styling','Repairs & Care'], pin:{x:'52%',y:'33%'} },
+  { id:7, region:'asia', name:'Tokyo — Ginza', address:'6-9-5 Ginza, Chuo-ku\nTokyo, 104-0061', city:'Tokyo', country:'Japan', phone:'+81 3 5537 0180', email:'tokyo@stakkz.com', status:'open', hours:{ Mon:'11:00 – 20:00', Tue:'11:00 – 20:00', Wed:'11:00 – 20:00', Thu:'11:00 – 20:00', Fri:'11:00 – 21:00', Sat:'10:00 – 21:00', Sun:'10:00 – 20:00' }, tags:['Flagship','Personal Styling'], pin:{x:'80%',y:'36%'} },
+  { id:8, region:'asia', name:'Hong Kong — Central', address:'Shop G04, Landmark\n15 Queen\'s Road Central', city:'Hong Kong', country:'China SAR', phone:'+852 2522 0180', email:'hk@stakkz.com', status:'open', hours:{ Mon:'10:00 – 20:00', Tue:'10:00 – 20:00', Wed:'10:00 – 20:00', Thu:'10:00 – 20:00', Fri:'10:00 – 21:00', Sat:'10:00 – 21:00', Sun:'11:00 – 20:00' }, tags:['Personal Styling','Gift Services'], pin:{x:'77%',y:'42%'} },
+];
+
+let activeRegion = 'all';
+let activeStore = null;
+
+function renderStores(stores) {
+  const list = document.getElementById('storeList');
+  const regions = [
+    { key:'americas', label:'Americas' },
+    { key:'europe',   label:'Europe' },
+    { key:'asia',     label:'Asia Pacific' },
+  ];
+  let html = '';
+  regions.forEach(r => {
+    const regional = stores.filter(s => s.region === r.key);
+    if (!regional.length) return;
+    html += `<div class="region-hd">${r.label}</div>`;
+    regional.forEach(s => {
+      const isOpen = s.status === 'open';
+      html += `
+        <div class="store-card${activeStore === s.id ? ' active' : ''}" id="sc-${s.id}" onclick="selectStore(${s.id})">
+          <div class="store-name">${s.name}</div>
+          <div class="store-address">${s.address.replace('\n','<br/>')}</div>
+          <div class="store-meta">
+            <span class="store-status ${s.status}">${isOpen ? 'Open Now' : 'Closed'}</span>
+            <span class="store-hours">${isOpen ? 'Closes ' + (s.hours[new Date().toLocaleString('en-US',{weekday:'short'})] || '19:00').split('–')[1] : 'Opens tomorrow 10:00'}</span>
+          </div>
+          <div class="store-tags">${s.tags.map(t=>`<span class="store-tag">${t}</span>`).join('')}</div>
+          <div class="store-actions">
+            <a href="https://maps.google.com" target="_blank">Get Directions</a>
+            <a href="#" onclick="event.preventDefault();showToast('Booking ${s.name}…')">Book Appointment</a>
+            <a href="tel:${s.phone}">Call</a>
+          </div>
+        </div>`;
+    });
+  });
+  list.innerHTML = html || '<p style="padding:40px 28px;color:var(--mid);font-size:12px">No boutiques found for your search.</p>';
+  renderPins(stores);
+}
+
+function renderPins(stores) {
+  document.getElementById('mapPins').innerHTML = stores.map(s => `
+    <div class="map-pin" style="left:${s.pin.x};top:${s.pin.y}" onclick="selectStore(${s.id})" title="${s.name}">
+      <svg viewBox="0 0 24 32" fill="${activeStore===s.id?'var(--gold)':'var(--black)'}">
+        <path d="M12 0C5.4 0 0 5.4 0 12c0 7.2 12 20 12 20s12-12.8 12-20C24 5.4 18.6 0 12 0z"/>
+        <circle cx="12" cy="12" r="5" fill="white"/>
+      </svg>
+      <span class="map-pin-label">${s.city}</span>
+    </div>`).join('');
+}
+
+function selectStore(id) {
+  activeStore = id;
+  const store = STORES.find(s => s.id === id);
+  document.querySelectorAll('.store-card').forEach(c => c.classList.remove('active'));
+  const card = document.getElementById('sc-' + id);
+  if (card) { card.classList.add('active'); card.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+  const panel = document.getElementById('selectedStorePanel');
+  const content = document.getElementById('selectedStoreContent');
+  panel.classList.add('visible');
+  const daysOrder = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  content.innerHTML = `
+    <div class="sel-store-name">${store.name}</div>
+    <div class="sel-store-addr">${store.address.replace('\n','<br/>')}<br/>${store.phone}</div>
+    <div class="sel-store-hours">${daysOrder.map(d=>`<span class="day">${d}</span><span>${store.hours[d]||'Closed'}</span>`).join('')}</div>
+    <div class="sel-store-btns">
+      <a href="https://maps.google.com" target="_blank" class="btn-primary" style="padding:11px 22px;font-size:10px">Directions</a>
+      <button class="btn-outline" style="padding:11px 22px;font-size:10px" onclick="showToast('Booking ${store.name}…')">Book Appointment</button>
+    </div>`;
+  renderPins(getFilteredStores());
+}
+
+function getFilteredStores() {
+  return activeRegion === 'all' ? STORES : STORES.filter(s => s.region === activeRegion);
+}
+
+function filterRegion(region, btn) {
+  activeRegion = region;
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  renderStores(getFilteredStores());
+}
+
+function filterStores(q) {
+  const filtered = STORES.filter(s =>
+    s.name.toLowerCase().includes(q.toLowerCase()) ||
+    s.city.toLowerCase().includes(q.toLowerCase()) ||
+    s.country.toLowerCase().includes(q.toLowerCase())
+  );
+  renderStores(filtered);
+}
+
+renderStores(STORES);
+</script>
+</body>
+</html>

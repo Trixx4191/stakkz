@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>STAKKZ — My Account</title>
+<link rel="stylesheet" href="css/base.css"/>
+<style>
+.account-layout { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - var(--top-h) - var(--nav-h) - 48px); }
+.account-sidebar {
+  border-right: 1px solid var(--border); padding: 40px 0;
+  position: sticky; top: var(--nav-h); height: calc(100vh - var(--nav-h)); overflow-y: auto;
+}
+.account-welcome { padding: 0 28px 32px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
+.account-welcome .avatar {
+  width: 56px; height: 56px; background: var(--black); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+  font-family: var(--font-display); font-size: 22px; color: var(--white); letter-spacing: 0.04em;
+}
+.account-welcome h3 { font-family: var(--font-display); font-size: 20px; font-weight: 400; margin-bottom: 4px; }
+.account-welcome p { font-size: 11px; letter-spacing: 0.05em; color: var(--mid); }
+.account-nav { list-style: none; }
+.account-nav li a, .account-nav li button {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 28px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--mid); transition: all 0.2s; width: 100%;
+  background: none; border: none; text-align: left; cursor: pointer; font-family: inherit;
+}
+.account-nav li a:hover, .account-nav li button:hover { color: var(--black); background: var(--cream); }
+.account-nav li a.active, .account-nav li button.active {
+  color: var(--black); background: var(--cream);
+  border-left: 2px solid var(--gold);
+}
+.account-nav svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.4; flex-shrink: 0; }
+
+.account-content { padding: 48px 56px; }
+.account-panel { display: none; }
+.account-panel.active { display: block; }
+.panel-title { font-family: var(--font-display); font-size: 34px; font-weight: 400; margin-bottom: 8px; }
+.panel-sub { font-size: 12px; letter-spacing: 0.05em; color: var(--mid); margin-bottom: 36px; }
+
+/* ORDERS */
+.orders-list { display: flex; flex-direction: column; gap: 0; }
+.order-card { border: 1px solid var(--border); margin-bottom: 16px; }
+.order-card-hd {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 24px; border-bottom: 1px solid var(--border);
+  background: var(--cream);
+}
+.order-meta { display: flex; gap: 32px; }
+.order-meta-item { display: flex; flex-direction: column; gap: 3px; }
+.order-meta-item .lbl { font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mid); }
+.order-meta-item .val { font-size: 12px; letter-spacing: 0.04em; }
+.order-status {
+  padding: 4px 12px; font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase;
+  font-weight: 500;
+}
+.status-delivered { background: rgba(16,124,16,0.08); color: #107c10; }
+.status-processing { background: rgba(184,154,94,0.15); color: var(--gold); }
+.status-shipped { background: rgba(10,10,10,0.06); color: var(--black); }
+.order-items { padding: 18px 24px; display: flex; gap: 14px; flex-wrap: wrap; }
+.order-item-thumb {
+  width: 72px; height: 90px; background: var(--cream);
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border);
+}
+.order-actions { padding: 14px 24px; border-top: 1px solid var(--border); display: flex; gap: 16px; }
+.order-actions a { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mid); text-decoration: underline; }
+.order-actions a:hover { color: var(--black); }
+
+/* AUTH */
+.auth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.auth-panel { padding: 36px; border: 1px solid var(--border); }
+.auth-panel h3 { font-family: var(--font-display); font-size: 26px; font-weight: 400; margin-bottom: 6px; }
+.auth-panel p { font-size: 12px; color: var(--mid); margin-bottom: 28px; letter-spacing: 0.04em; }
+.auth-group { margin-bottom: 16px; }
+.auth-group label { display: block; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 6px; color: var(--mid); }
+.auth-group input {
+  width: 100%; padding: 13px 14px; border: 1px solid var(--border);
+  background: transparent; font-family: var(--font-body); font-size: 13px; outline: none;
+  transition: border-color 0.2s;
+}
+.auth-group input:focus { border-color: var(--black); }
+.auth-forgot { font-size: 10px; letter-spacing: 0.08em; color: var(--mid); text-decoration: underline; cursor: pointer; display: block; text-align: right; margin-top: -8px; margin-bottom: 20px; }
+
+/* WISHLIST */
+.wishlist-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 0; border-left: 1px solid var(--border); border-top: 1px solid var(--border); }
+
+/* PROFILE */
+.profile-form { max-width: 560px; }
+.profile-section-title { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; margin-bottom: 18px; margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--border); }
+.profile-section-title:first-of-type { border-top: none; margin-top: 0; padding-top: 0; }
+.pf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.pf-group { display: flex; flex-direction: column; gap: 5px; }
+.pf-group label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid); }
+.pf-group input, .pf-group select {
+  padding: 12px 14px; border: 1px solid var(--border); background: transparent;
+  font-family: var(--font-body); font-size: 13px; outline: none; transition: border-color 0.2s;
+}
+.pf-group input:focus, .pf-group select:focus { border-color: var(--black); }
+
+/* PREFERENCES */
+.pref-list { display: flex; flex-direction: column; gap: 0; }
+.pref-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 0; border-bottom: 1px solid var(--border);
+}
+.pref-item:last-child { border-bottom: none; }
+.pref-info h4 { font-size: 13px; letter-spacing: 0.03em; margin-bottom: 4px; }
+.pref-info p  { font-size: 11px; color: var(--mid); letter-spacing: 0.04em; }
+.toggle {
+  width: 44px; height: 24px; background: var(--border); border-radius: 12px;
+  position: relative; cursor: pointer; transition: background 0.25s; border: none;
+  flex-shrink: 0;
+}
+.toggle.on { background: var(--black); }
+.toggle::after {
+  content: ''; position: absolute; width: 18px; height: 18px; background: var(--white);
+  border-radius: 50%; top: 3px; left: 3px; transition: left 0.25s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+.toggle.on::after { left: 23px; }
+
+@media (max-width: 900px) {
+  .account-layout { grid-template-columns: 1fr; }
+  .account-sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+  .account-content { padding: 32px 24px; }
+  .auth-grid { grid-template-columns: 1fr; }
+  .wishlist-grid { grid-template-columns: repeat(2,1fr); }
+  .pf-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="search-overlay" id="searchOverlay"><button class="overlay-close" onclick="closeSearch()">×</button><input type="text" placeholder="Search Stakkz…"/><p class="search-hint">⌘K · Esc to close</p></div>
+<div class="cart-backdrop" id="cartBackdrop" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer"><div class="cart-hd"><h3>Shopping Bag <span class="cart-count">(0)</span></h3><button style="background:none;border:none;font-size:22px;cursor:pointer" onclick="closeCart()">×</button></div><div class="cart-body" id="cartBody"></div><div class="cart-foot" id="cartFoot"></div></div>
+<div class="toast" id="toast"></div>
+
+<div class="top-strip">
+  <div class="ts-links"><a href="stores.html">Stores</a></div>
+  <div class="ts-center">Welcome back to <span>Stakkz</span></div>
+  <div class="ts-links"><a href="#">EN / USD</a></div>
+</div>
+
+<nav class="primary-nav">
+  <div class="nav-gender"><a href="shop-women.html">Woman</a><a href="shop-men.html">Man</a><a href="#">Kids</a></div>
+  <a class="nav-logo" href="index.html">Stakkz</a>
+  <div class="nav-actions">
+    <button class="nav-btn" onclick="openSearch()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+    <button class="nav-btn" onclick="openCart()" style="position:relative"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span class="nav-badge cart-badge" style="display:none">0</span></button>
+  </div>
+</nav>
+
+<div class="breadcrumb"><a href="index.html">Home</a><span>›</span><span class="current">My Account</span></div>
+
+<div class="account-layout">
+  <!-- SIDEBAR -->
+  <aside class="account-sidebar">
+    <div class="account-welcome">
+      <div class="avatar">A</div>
+      <h3>Alex Chen</h3>
+      <p>Member since 2024</p>
+    </div>
+    <ul class="account-nav">
+      <li><button class="active" onclick="showPanel('orders',this)">
+        <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+        Orders
+      </button></li>
+      <li><button onclick="showPanel('wishlist',this)">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        Wishlist
+      </button></li>
+      <li><button onclick="showPanel('profile',this)">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Profile
+      </button></li>
+      <li><button onclick="showPanel('addresses',this)">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Addresses
+      </button></li>
+      <li><button onclick="showPanel('preferences',this)">
+        <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        Preferences
+      </button></li>
+      <li><button onclick="showPanel('signin',this)">
+        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Sign Out
+      </button></li>
+    </ul>
+  </aside>
+
+  <!-- CONTENT -->
+  <div class="account-content">
+
+    <!-- ORDERS -->
+    <div class="account-panel active" id="panel-orders">
+      <h2 class="panel-title">Your Orders</h2>
+      <p class="panel-sub">Track, return, or buy again from your order history.</p>
+      <div class="orders-list">
+        <div class="order-card">
+          <div class="order-card-hd">
+            <div class="order-meta">
+              <div class="order-meta-item"><span class="lbl">Order</span><span class="val">#STK-84921</span></div>
+              <div class="order-meta-item"><span class="lbl">Placed</span><span class="val">May 14, 2026</span></div>
+              <div class="order-meta-item"><span class="lbl">Total</span><span class="val">$4,340</span></div>
+            </div>
+            <span class="order-status status-delivered">Delivered</span>
+          </div>
+          <div class="order-items">
+            <div class="order-item-thumb" style="background:linear-gradient(135deg,#1a1510,#2d2418)"><svg width="40" height="50" viewBox="0 0 40 50" fill="none" stroke="rgba(184,154,94,0.5)" stroke-width="0.8"><rect x="5" y="8" width="30" height="36" rx="2"/><path d="M11 8 L11 6 Q20 3 29 6 L29 8"/></svg></div>
+            <div class="order-item-thumb" style="background:linear-gradient(135deg,#1c1812,#2a2010)"><svg width="40" height="50" viewBox="0 0 40 50" fill="none" stroke="rgba(184,154,94,0.5)" stroke-width="0.8"><rect x="4" y="5" width="32" height="42" rx="2"/><line x1="4" y1="18" x2="36" y2="18"/></svg></div>
+          </div>
+          <div class="order-actions">
+            <a href="#">Track Package</a>
+            <a href="#">View Details</a>
+            <a href="#">Request Return</a>
+            <a href="#">Buy Again</a>
+          </div>
+        </div>
+        <div class="order-card">
+          <div class="order-card-hd">
+            <div class="order-meta">
+              <div class="order-meta-item"><span class="lbl">Order</span><span class="val">#STK-72384</span></div>
+              <div class="order-meta-item"><span class="lbl">Placed</span><span class="val">Mar 2, 2026</span></div>
+              <div class="order-meta-item"><span class="lbl">Total</span><span class="val">$890</span></div>
+            </div>
+            <span class="order-status status-delivered">Delivered</span>
+          </div>
+          <div class="order-items">
+            <div class="order-item-thumb" style="background:linear-gradient(135deg,#2d2418,#1a1208)"><svg width="40" height="50" viewBox="0 0 40 50" fill="none" stroke="rgba(184,154,94,0.5)" stroke-width="0.8"><path d="M8 10 Q8 4 20 3 Q32 4 32 10 L34 48 L6 48 Z"/></svg></div>
+          </div>
+          <div class="order-actions">
+            <a href="#">View Details</a>
+            <a href="#">Buy Again</a>
+          </div>
+        </div>
+        <div class="order-card">
+          <div class="order-card-hd">
+            <div class="order-meta">
+              <div class="order-meta-item"><span class="lbl">Order</span><span class="val">#STK-61052</span></div>
+              <div class="order-meta-item"><span class="lbl">Placed</span><span class="val">May 18, 2026</span></div>
+              <div class="order-meta-item"><span class="lbl">Total</span><span class="val">$1,290</span></div>
+            </div>
+            <span class="order-status status-processing">Processing</span>
+          </div>
+          <div class="order-items">
+            <div class="order-item-thumb" style="background:linear-gradient(135deg,#1c2e1c,#0f1a0f)"><svg width="40" height="50" viewBox="0 0 40 50" fill="none" stroke="rgba(184,154,94,0.5)" stroke-width="0.8"><path d="M5 32 Q5 18 20 16 Q35 18 35 32 Q35 44 20 45 Q5 44 5 32Z"/></svg></div>
+          </div>
+          <div class="order-actions">
+            <a href="#">Track Package</a>
+            <a href="#">View Details</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WISHLIST -->
+    <div class="account-panel" id="panel-wishlist">
+      <h2 class="panel-title">Wishlist</h2>
+      <p class="panel-sub">Items you've saved for later.</p>
+      <div class="wishlist-grid">
+        <div class="product-card">
+          <div class="product-img-wrap"><div style="background:linear-gradient(135deg,#1a1510,#2d2418);width:100%;height:100%;display:flex;align-items:center;justify-content:center"><svg width="80" height="100" viewBox="0 0 80 100" fill="none" stroke="rgba(184,154,94,0.5)" stroke-width="0.8"><rect x="10" y="18" width="60" height="72" rx="3"/><path d="M22 18 L22 12 Q40 6 58 12 L58 18"/></svg></div>
+            <div class="product-actions"><button class="btn-add-bag" onclick="STAKKZ.addToCart({id:'w1',name:'Leather Messenger Bag',price:3450,color:'Black'})">Add to Bag</button><button class="btn-wishlist active" onclick="toggleWish(this,'w1')"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button></div>
+          </div>
+          <div class="product-info"><p class="product-cat">Bags</p><h3 class="product-name">Leather Messenger Bag</h3><p class="product-price">$3,450</p></div>
+        </div>
+        <div class="product-card">
+          <div class="product-img-wrap"><div style="background:linear-gradient(135deg,#1a1a2e,#0a0a1a);width:100%;height:100%;display:flex;align-items:center;justify-content:center"><svg width="80" height="100" viewBox="0 0 80 100" fill="none" stroke="rgba(184,154,94,0.5)" stroke-width="0.8"><path d="M12 20 Q12 8 40 6 Q68 8 68 20 L68 96 L12 96 Z"/></svg></div>
+            <div class="product-actions"><button class="btn-add-bag" onclick="STAKKZ.addToCart({id:'w2',name:'Cashmere Overcoat',price:5200,color:'Navy'})">Add to Bag</button><button class="btn-wishlist active" onclick="toggleWish(this,'w2')"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button></div>
+          </div>
+          <div class="product-info"><p class="product-cat">Ready-to-Wear</p><h3 class="product-name">Cashmere Overcoat</h3><p class="product-price">$5,200</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="account-panel" id="panel-profile">
+      <h2 class="panel-title">Your Profile</h2>
+      <p class="panel-sub">Manage your personal information.</p>
+      <div class="profile-form">
+        <p class="profile-section-title">Personal Details</p>
+        <div class="pf-row">
+          <div class="pf-group"><label>First Name</label><input type="text" value="Alex"/></div>
+          <div class="pf-group"><label>Last Name</label><input type="text" value="Chen"/></div>
+        </div>
+        <div class="pf-row">
+          <div class="pf-group"><label>Email</label><input type="email" value="alex@email.com"/></div>
+          <div class="pf-group"><label>Phone</label><input type="tel" value="+1 (212) 555-0142"/></div>
+        </div>
+        <div class="pf-row">
+          <div class="pf-group"><label>Date of Birth</label><input type="date" value="1990-03-15"/></div>
+          <div class="pf-group"><label>Gender</label><select><option>Prefer not to say</option><option>Male</option><option>Female</option><option>Non-binary</option></select></div>
+        </div>
+        <p class="profile-section-title">Change Password</p>
+        <div class="pf-row">
+          <div class="pf-group"><label>Current Password</label><input type="password" placeholder="••••••••"/></div>
+          <div class="pf-group"><label>New Password</label><input type="password" placeholder="••••••••"/></div>
+        </div>
+        <div style="margin-top:24px">
+          <button class="btn-primary" onclick="showToast('Profile updated.')">Save Changes</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADDRESSES -->
+    <div class="account-panel" id="panel-addresses">
+      <h2 class="panel-title">Saved Addresses</h2>
+      <p class="panel-sub">Manage your delivery addresses.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:700px">
+        <div style="border:1px solid var(--black);padding:24px;position:relative">
+          <div style="position:absolute;top:14px;right:14px;font-size:9px;letter-spacing:0.14em;text-transform:uppercase;background:var(--black);color:var(--white);padding:3px 8px">Default</div>
+          <p style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin-bottom:10px">Home</p>
+          <p style="font-size:13px;line-height:1.9;letter-spacing:0.03em">Alex Chen<br/>432 Park Avenue, Apt 12B<br/>New York, NY 10022<br/>United States</p>
+          <div style="display:flex;gap:16px;margin-top:14px">
+            <button onclick="showToast('Edit mode')" style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;text-decoration:underline;background:none;border:none;color:var(--mid);cursor:pointer">Edit</button>
+            <button onclick="showToast('Address removed')" style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;text-decoration:underline;background:none;border:none;color:var(--mid);cursor:pointer">Remove</button>
+          </div>
+        </div>
+        <div style="border:1px solid var(--border);padding:24px">
+          <p style="font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--mid);margin-bottom:10px">Office</p>
+          <p style="font-size:13px;line-height:1.9;letter-spacing:0.03em">Alex Chen<br/>1 World Trade Center<br/>New York, NY 10007<br/>United States</p>
+          <div style="display:flex;gap:16px;margin-top:14px">
+            <button onclick="showToast('Set as default')" style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;text-decoration:underline;background:none;border:none;color:var(--mid);cursor:pointer">Set Default</button>
+            <button onclick="showToast('Edit mode')" style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;text-decoration:underline;background:none;border:none;color:var(--mid);cursor:pointer">Edit</button>
+          </div>
+        </div>
+        <div style="border:1px dashed var(--border);padding:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;min-height:160px" onclick="showToast('Add address form opening…')">
+          <span style="font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--mid)">+ Add Address</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREFERENCES -->
+    <div class="account-panel" id="panel-preferences">
+      <h2 class="panel-title">Preferences</h2>
+      <p class="panel-sub">Control your communication and experience settings.</p>
+      <div class="pref-list" style="max-width:600px">
+        <div class="pref-item">
+          <div class="pref-info"><h4>New Arrivals</h4><p>Be first to know about new collections</p></div>
+          <button class="toggle on" onclick="this.classList.toggle('on')"></button>
+        </div>
+        <div class="pref-item">
+          <div class="pref-info"><h4>Exclusive Events</h4><p>Invitations to private viewings and launches</p></div>
+          <button class="toggle on" onclick="this.classList.toggle('on')"></button>
+        </div>
+        <div class="pref-item">
+          <div class="pref-info"><h4>Sale Notifications</h4><p>Early access to member sales</p></div>
+          <button class="toggle" onclick="this.classList.toggle('on')"></button>
+        </div>
+        <div class="pref-item">
+          <div class="pref-info"><h4>Order Updates</h4><p>SMS and email tracking notifications</p></div>
+          <button class="toggle on" onclick="this.classList.toggle('on')"></button>
+        </div>
+        <div class="pref-item">
+          <div class="pref-info"><h4>Personalisation</h4><p>Tailored recommendations based on your style</p></div>
+          <button class="toggle on" onclick="this.classList.toggle('on')"></button>
+        </div>
+        <div class="pref-item">
+          <div class="pref-info"><h4>Partner Offers</h4><p>Curated offers from our luxury partners</p></div>
+          <button class="toggle" onclick="this.classList.toggle('on')"></button>
+        </div>
+      </div>
+      <div style="margin-top:28px"><button class="btn-primary" onclick="showToast('Preferences saved.')">Save Preferences</button></div>
+    </div>
+
+    <!-- SIGN IN -->
+    <div class="account-panel" id="panel-signin">
+      <h2 class="panel-title">Welcome Back</h2>
+      <p class="panel-sub">Sign in to access your Stakkz account.</p>
+      <div class="auth-grid">
+        <div class="auth-panel">
+          <h3>Sign In</h3>
+          <p>Access orders, wishlist, and personal preferences.</p>
+          <div class="auth-group"><label>Email</label><input type="email" placeholder="your@email.com"/></div>
+          <div class="auth-group"><label>Password</label><input type="password" placeholder="••••••••"/></div>
+          <a class="auth-forgot">Forgot password?</a>
+          <button class="btn-primary" style="width:100%" onclick="showPanel('orders',null);showToast('Welcome back!')">Sign In</button>
+          <p style="text-align:center;margin-top:16px;font-size:11px;color:var(--mid)">
+            or <a href="#" style="color:var(--black);text-decoration:underline">continue with Apple</a>
+          </p>
+        </div>
+        <div class="auth-panel" style="background:var(--cream)">
+          <h3>Create Account</h3>
+          <p>Join Stakkz for early access, exclusive events, and a personal shopping experience.</p>
+          <div class="auth-group"><label>Email</label><input type="email" placeholder="your@email.com"/></div>
+          <div class="auth-group"><label>Password</label><input type="password" placeholder="Create password"/></div>
+          <div class="auth-group"><label>Confirm Password</label><input type="password" placeholder="Confirm password"/></div>
+          <button class="btn-primary" style="width:100%;margin-top:8px" onclick="showPanel('orders',null);showToast('Account created. Welcome!')">Create Account</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer style="border-top:1px solid var(--border)"><div class="footer-grid"><div class="footer-brand"><a class="f-logo" href="index.html">Stakkz</a><p>Luxury crafted with intention.</p><div class="f-social"><a href="#">IG</a><a href="#">TW</a><a href="#">YT</a></div></div><div class="footer-col"><h5>Shop</h5><ul><li><a href="shop-men.html">Man</a></li><li><a href="shop-women.html">Woman</a></li></ul></div><div class="footer-col"><h5>Help</h5><ul><li><a href="#">FAQ</a></li><li><a href="#">Returns</a></li></ul></div><div class="footer-col"><h5>Brand</h5><ul><li><a href="about.html">About</a></li></ul></div><div class="footer-col"><h5>Stores</h5><ul><li><a href="stores.html">Locations</a></li></ul></div></div><div class="footer-divider"></div><div class="footer-bottom"><span>© 2026 Stakkz</span><div class="footer-links"><a href="#">Privacy</a><a href="#">Terms</a></div></div></footer>
+
+<script src="js/main.js"></script>
+<script>
+function showPanel(id, btn) {
+  document.querySelectorAll('.account-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.account-nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+</script>
+</body>
+</html>

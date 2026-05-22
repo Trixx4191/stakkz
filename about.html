@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>STAKKZ — The House</title>
+<link rel="stylesheet" href="css/base.css"/>
+<style>
+.about-hero {
+  height: 100vh; min-height: 600px; background: var(--black);
+  display: flex; align-items: center; position: relative; overflow: hidden;
+}
+.about-hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 30% 60%, #1c1812 0%, #0a0a0a 65%);
+}
+.about-hero-geo {
+  position: absolute; right: 0; top: 0; width: 55%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+.about-hero-content { position: relative; z-index: 2; padding: 0 80px; max-width: 640px; }
+.about-kicker { font-size: 9px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; animation: fadeUp 0.8s ease both; }
+.about-title { font-family: var(--font-display); font-size: clamp(52px,8vw,120px); font-weight: 300; line-height: 0.88; color: var(--white); margin-bottom: 30px; animation: fadeUp 0.8s 0.1s ease both; }
+.about-title em { font-style: italic; color: var(--gold); }
+.about-body { font-size: 14px; letter-spacing: 0.06em; color: rgba(255,255,255,0.5); line-height: 1.9; animation: fadeUp 0.8s 0.2s ease both; }
+.about-scroll { position: absolute; bottom: 40px; left: 80px; font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.3); display: flex; align-items: center; gap: 12px; }
+
+/* STATS */
+.stats-strip {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  border-bottom: 1px solid var(--border);
+}
+.stat-item { padding: 48px 32px; border-right: 1px solid var(--border); text-align: center; }
+.stat-item:last-child { border-right: none; }
+.stat-num { font-family: var(--font-display); font-size: 56px; font-weight: 300; color: var(--black); line-height: 1; margin-bottom: 8px; }
+.stat-num span { color: var(--gold); }
+.stat-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); }
+
+/* STORY SECTIONS */
+.story-section { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--border); }
+.story-section.reverse { direction: rtl; }
+.story-section.reverse > * { direction: ltr; }
+.story-text { padding: 80px; display: flex; flex-direction: column; justify-content: center; }
+.story-num { font-family: var(--font-display); font-size: 80px; font-weight: 300; color: var(--border); line-height: 1; margin-bottom: -8px; }
+.story-kicker { font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+.story-h { font-family: var(--font-display); font-size: clamp(30px,3.5vw,52px); font-weight: 300; line-height: 1.05; margin-bottom: 20px; }
+.story-p { font-size: 13px; letter-spacing: 0.05em; color: var(--mid); line-height: 1.9; margin-bottom: 24px; }
+.story-visual {
+  background: var(--cream); display: flex; align-items: center; justify-content: center;
+  min-height: 480px; position: relative; overflow: hidden;
+}
+.story-visual .bg-fill { position: absolute; inset: 0; opacity: 0.08; }
+
+/* CRAFT GRID */
+.craft-grid { display: grid; grid-template-columns: repeat(3,1fr); border-top: 1px solid var(--border); }
+.craft-item { padding: 48px 36px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.craft-item:nth-child(3n) { border-right: none; }
+.craft-icon { margin-bottom: 20px; color: var(--gold); }
+.craft-icon svg { width: 32px; height: 32px; stroke: currentColor; fill: none; stroke-width: 1; }
+.craft-h { font-family: var(--font-display); font-size: 22px; font-weight: 400; margin-bottom: 10px; }
+.craft-p { font-size: 12px; letter-spacing: 0.04em; color: var(--mid); line-height: 1.8; }
+
+/* SUSTAINABILITY */
+.sustain-section { background: var(--black); padding: 100px 80px; }
+.sustain-hd { max-width: 560px; margin-bottom: 64px; }
+.sustain-kicker { font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
+.sustain-title { font-family: var(--font-display); font-size: clamp(36px,5vw,64px); font-weight: 300; color: var(--white); line-height: 1.02; }
+.sustain-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: rgba(255,255,255,0.08); }
+.sustain-item { background: var(--black); padding: 36px 28px; }
+.sustain-item h4 { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+.sustain-item p  { font-size: 12px; letter-spacing: 0.04em; color: rgba(255,255,255,0.5); line-height: 1.8; }
+.sustain-num { font-family: var(--font-display); font-size: 44px; font-weight: 300; color: var(--white); margin-bottom: 8px; }
+
+/* TIMELINE */
+.timeline { padding: 100px 80px; background: var(--cream); }
+.timeline-hd { text-align: center; margin-bottom: 64px; }
+.timeline-hd h2 { font-family: var(--font-display); font-size: clamp(36px,5vw,64px); font-weight: 300; }
+.timeline-track { position: relative; max-width: 800px; margin: 0 auto; }
+.timeline-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--border); }
+.timeline-item { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-bottom: 48px; position: relative; }
+.timeline-item.right .tl-content { grid-column: 2; }
+.timeline-dot {
+  position: absolute; left: 50%; top: 0;
+  width: 12px; height: 12px; background: var(--gold); border-radius: 50%;
+  transform: translate(-50%, 4px);
+}
+.tl-year { font-family: var(--font-display); font-size: 32px; font-weight: 300; color: var(--gold); margin-bottom: 6px; }
+.tl-h { font-family: var(--font-display); font-size: 20px; font-weight: 400; margin-bottom: 8px; }
+.tl-p { font-size: 12px; letter-spacing: 0.04em; color: var(--mid); line-height: 1.8; }
+
+/* JOIN CTA */
+.join-cta { background: var(--black); padding: 100px 80px; text-align: center; }
+.join-cta h2 { font-family: var(--font-display); font-size: clamp(40px,6vw,84px); font-weight: 300; color: var(--white); margin-bottom: 20px; line-height: 1; }
+.join-cta h2 em { color: var(--gold); font-style: italic; }
+.join-cta p { font-size: 13px; letter-spacing: 0.06em; color: rgba(255,255,255,0.45); margin-bottom: 40px; }
+.join-cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+  .story-section, .story-section.reverse { grid-template-columns: 1fr; direction: ltr; }
+  .story-text { padding: 48px 32px; }
+  .story-visual { min-height: 300px; }
+  .stats-strip { grid-template-columns: repeat(2,1fr); }
+  .craft-grid { grid-template-columns: 1fr 1fr; }
+  .sustain-grid { grid-template-columns: 1fr; }
+  .sustain-section, .timeline, .join-cta { padding: 60px 32px; }
+  .timeline-item { grid-template-columns: 1fr; }
+  .timeline-line { left: 20px; }
+  .timeline-dot { left: 20px; }
+  .about-hero-content { padding: 0 32px; }
+  .about-hero-geo { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="search-overlay" id="searchOverlay"><button class="overlay-close" onclick="closeSearch()">×</button><input type="text" placeholder="Search Stakkz…"/><p class="search-hint">⌘K · Esc to close</p></div>
+<div class="cart-backdrop" id="cartBackdrop" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer"><div class="cart-hd"><h3>Shopping Bag <span class="cart-count">(0)</span></h3><button style="background:none;border:none;font-size:22px;cursor:pointer" onclick="closeCart()">×</button></div><div class="cart-body" id="cartBody"></div><div class="cart-foot" id="cartFoot"></div></div>
+<div class="toast" id="toast"></div>
+
+<div class="top-strip">
+  <div class="ts-links"><a href="stores.html">Stores</a><a href="#">Careers</a></div>
+  <div class="ts-center">Crafted with intention — <span>The Stakkz Story</span></div>
+  <div class="ts-links"><a href="#">EN / USD</a><a href="account.html">Sign In</a></div>
+</div>
+
+<nav class="primary-nav">
+  <div class="nav-gender"><a href="shop-women.html">Woman</a><a href="shop-men.html">Man</a><a href="#">Kids</a></div>
+  <a class="nav-logo" href="index.html">Stakkz</a>
+  <div class="nav-actions">
+    <button class="nav-btn" onclick="openSearch()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+    <button class="nav-btn" onclick="openCart()" style="position:relative"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span class="nav-badge cart-badge" style="display:none">0</span></button>
+  </div>
+</nav>
+
+<div class="breadcrumb"><a href="index.html">Home</a><span>›</span><span class="current">The House</span></div>
+
+<!-- HERO -->
+<section class="about-hero">
+  <div class="about-hero-bg"></div>
+  <div class="about-hero-geo">
+    <svg width="100%" height="100%" viewBox="0 0 700 700" fill="none" preserveAspectRatio="xMidYMid meet">
+      <circle cx="350" cy="350" r="320" stroke="rgba(184,154,94,0.08)" stroke-width="1"/>
+      <circle cx="350" cy="350" r="240" stroke="rgba(184,154,94,0.06)" stroke-width="1"/>
+      <circle cx="350" cy="350" r="160" stroke="rgba(184,154,94,0.1)" stroke-width="1"/>
+      <circle cx="350" cy="350" r="80"  stroke="rgba(184,154,94,0.14)" stroke-width="1"/>
+      <line x1="350" y1="30" x2="350" y2="670" stroke="rgba(184,154,94,0.05)" stroke-width="1"/>
+      <line x1="30" y1="350" x2="670" y2="350" stroke="rgba(184,154,94,0.05)" stroke-width="1"/>
+      <path d="M120 120 L580 580" stroke="rgba(184,154,94,0.04)" stroke-width="1"/>
+      <path d="M580 120 L120 580" stroke="rgba(184,154,94,0.04)" stroke-width="1"/>
+    </svg>
+  </div>
+  <div class="about-hero-content">
+    <p class="about-kicker">Est. 2018 — New York</p>
+    <h1 class="about-title">The<br/>House<br/>of <em>Stakkz</em></h1>
+    <p class="about-body">A belief that luxury is not in the label — it is in the making. Every thread chosen. Every stitch considered. Every detail a quiet declaration of intent.</p>
+  </div>
+  <div class="about-scroll"><span style="display:block;width:36px;height:1px;background:rgba(255,255,255,0.2)"></span> Scroll to explore</div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item"><div class="stat-num">20<span>+</span></div><div class="stat-label">Countries Served</div></div>
+  <div class="stat-item"><div class="stat-num">8</div><div class="stat-label">Global Boutiques</div></div>
+  <div class="stat-item"><div class="stat-num">94<span>%</span></div><div class="stat-label">Sustainable Materials</div></div>
+  <div class="stat-item"><div class="stat-num">2018</div><div class="stat-label">Founded</div></div>
+</div>
+
+<!-- STORY 1 -->
+<div class="story-section">
+  <div class="story-text">
+    <div class="story-num">01</div>
+    <p class="story-kicker">The Origin</p>
+    <h2 class="story-h">Born from a<br/>Radical Idea</h2>
+    <p class="story-p">Stakkz was founded in 2018 in a single atelier in New York's Garment District with one radical idea: that true luxury requires no compromise. Not on craft, not on material, not on the people who make it.</p>
+    <p class="story-p">Our founder had spent fifteen years across the great houses of Europe — learning, watching, absorbing. Then came the moment of departure: to build something entirely new, rooted in the finest traditions, but pointing toward something genuinely contemporary.</p>
+    <a href="#" class="btn-ghost">Read the full story</a>
+  </div>
+  <div class="story-visual">
+    <div class="bg-fill" style="background:repeating-linear-gradient(45deg,var(--gold) 0,var(--gold) 1px,transparent 0,transparent 50%);background-size:20px 20px"></div>
+    <svg width="280" height="360" viewBox="0 0 280 360" fill="none" stroke="rgba(184,154,94,0.35)" stroke-width="0.8">
+      <rect x="40" y="30" width="200" height="300" rx="4"/>
+      <rect x="55" y="45" width="170" height="270" rx="2"/>
+      <line x1="55" y1="130" x2="225" y2="130"/>
+      <line x1="55" y1="170" x2="225" y2="170"/>
+      <line x1="55" y1="210" x2="180" y2="210"/>
+      <circle cx="140" cy="290" r="20"/>
+    </svg>
+  </div>
+</div>
+
+<!-- STORY 2 -->
+<div class="story-section reverse">
+  <div class="story-text">
+    <div class="story-num">02</div>
+    <p class="story-kicker">The Craft</p>
+    <h2 class="story-h">Made by<br/>Human Hands</h2>
+    <p class="story-p">Every Stakkz piece is produced in one of our three partner ateliers — in Italy, France, and Japan. These are workshops where master craftspeople have honed their art across generations. We add nothing to the process that does not serve the piece.</p>
+    <p class="story-p">A Stakkz bag takes between 18 and 40 hours to produce by hand. A tailored coat, longer still. This is not inefficiency — it is respect.</p>
+  </div>
+  <div class="story-visual" style="background:#0a0a0a">
+    <svg width="280" height="360" viewBox="0 0 280 360" fill="none" stroke="rgba(184,154,94,0.4)" stroke-width="0.8">
+      <path d="M60 80 Q60 40 140 36 Q220 40 220 80 L220 320 Q220 340 140 342 Q60 340 60 320 Z"/>
+      <path d="M90 36 Q90 16 140 14 Q190 16 190 36"/>
+      <line x1="60" y1="160" x2="220" y2="160"/>
+      <circle cx="140" cy="250" r="28"/>
+      <circle cx="140" cy="250" r="16"/>
+    </svg>
+  </div>
+</div>
+
+<!-- STORY 3 -->
+<div class="story-section">
+  <div class="story-text">
+    <div class="story-num">03</div>
+    <p class="story-kicker">The Material</p>
+    <h2 class="story-h">Only the<br/>Finest Sources</h2>
+    <p class="story-p">We source our calfskin from tanneries that have operated for over a century. Our cashmere comes from monitored herds in Inner Mongolia. Our silks are woven to our specification on century-old Jacquard looms in Lyon.</p>
+    <p class="story-p">Material choice is not a supply chain decision at Stakkz. It is an aesthetic and ethical statement, made at the very beginning of the design process.</p>
+  </div>
+  <div class="story-visual" style="background:var(--cream)">
+    <svg width="280" height="360" viewBox="0 0 280 360" fill="none" stroke="rgba(10,10,10,0.15)" stroke-width="0.8">
+      <path d="M40 200 Q40 80 140 60 Q240 80 240 200 Q240 320 140 340 Q40 320 40 200Z"/>
+      <path d="M80 200 Q80 120 140 108 Q200 120 200 200 Q200 280 140 292 Q80 280 80 200Z"/>
+      <circle cx="140" cy="200" r="36"/>
+    </svg>
+  </div>
+</div>
+
+<!-- CRAFT PILLARS -->
+<div class="craft-grid">
+  <div class="craft-item">
+    <div class="craft-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+    <h3 class="craft-h">Lifetime Guarantee</h3>
+    <p class="craft-p">Every piece we make is guaranteed for life. We repair, restore, and stand behind our craft unconditionally.</p>
+  </div>
+  <div class="craft-item">
+    <div class="craft-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+    <h3 class="craft-h">Numbered Editions</h3>
+    <p class="craft-p">Select pieces are produced in limited, numbered editions. Each carries a certificate of provenance and a serial number.</p>
+  </div>
+  <div class="craft-item">
+    <div class="craft-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+    <h3 class="craft-h">Atelier Made</h3>
+    <p class="craft-p">Produced in our three partner workshops across Italy, France, and Japan — nowhere else.</p>
+  </div>
+  <div class="craft-item">
+    <div class="craft-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+    <h3 class="craft-h">Worn with Purpose</h3>
+    <p class="craft-p">We design for living. Our pieces are not museum objects — they are tools for a life lived with intention and elegance.</p>
+  </div>
+  <div class="craft-item">
+    <div class="craft-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg></div>
+    <h3 class="craft-h">Zero Trend</h3>
+    <p class="craft-p">We do not design for seasons. We design for decades. Each collection is intended to outlive the moment it was created.</p>
+  </div>
+  <div class="craft-item">
+    <div class="craft-icon"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div>
+    <h3 class="craft-h">Traceability</h3>
+    <p class="craft-p">Every material in every piece is fully traceable — from the source farm or tannery to the hands that made it.</p>
+  </div>
+</div>
+
+<!-- SUSTAINABILITY -->
+<div class="sustain-section">
+  <div class="sustain-hd">
+    <p class="sustain-kicker">Our Commitment</p>
+    <h2 class="sustain-title">Luxury Should<br/>Leave the<br/>World Better</h2>
+  </div>
+  <div class="sustain-grid">
+    <div class="sustain-item">
+      <div class="sustain-num">94<span style="font-size:24px">%</span></div>
+      <h4>Sustainable Materials</h4>
+      <p>Of our materials are now certified sustainable or recycled. We are targeting 100% by 2027.</p>
+    </div>
+    <div class="sustain-item">
+      <div class="sustain-num">0</div>
+      <h4>Landfill Policy</h4>
+      <p>Every offcut, every sample, every defective piece is repurposed, donated, or composted. Nothing goes to landfill.</p>
+    </div>
+    <div class="sustain-item">
+      <div class="sustain-num">Carbon<br/><span style="font-size:28px">Neutral</span></div>
+      <h4>Since 2023</h4>
+      <p>All Stakkz operations, shipping, and retail are carbon neutral through verified offset programs and renewable energy.</p>
+    </div>
+  </div>
+</div>
+
+<!-- TIMELINE -->
+<div class="timeline">
+  <div class="timeline-hd">
+    <p style="font-size:9px;letter-spacing:0.28em;text-transform:uppercase;color:var(--gold);margin-bottom:14px">The Journey</p>
+    <h2>A Brief History</h2>
+  </div>
+  <div class="timeline-track">
+    <div class="timeline-line"></div>
+    <div class="timeline-item">
+      <div class="tl-content" style="text-align:right;padding-right:48px">
+        <div class="tl-year">2018</div>
+        <h3 class="tl-h">Founded in New York</h3>
+        <p class="tl-p">The first atelier opens in the Garment District. First collection: 12 pieces.</p>
+      </div>
+      <div class="timeline-dot"></div>
+    </div>
+    <div class="timeline-item right">
+      <div class="timeline-dot"></div>
+      <div class="tl-content" style="padding-left:48px">
+        <div class="tl-year">2020</div>
+        <h3 class="tl-h">First International Boutique</h3>
+        <p class="tl-p">London's Mayfair boutique opens. The brand goes global.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-content" style="text-align:right;padding-right:48px">
+        <div class="tl-year">2022</div>
+        <h3 class="tl-h">Carbon Neutral Certified</h3>
+        <p class="tl-p">Stakkz becomes one of the first luxury houses to achieve carbon neutrality.</p>
+      </div>
+      <div class="timeline-dot"></div>
+    </div>
+    <div class="timeline-item right">
+      <div class="timeline-dot"></div>
+      <div class="tl-content" style="padding-left:48px">
+        <div class="tl-year">2024</div>
+        <h3 class="tl-h">Tokyo & Paris Open</h3>
+        <p class="tl-p">Two new flagship boutiques open simultaneously — our most ambitious spaces yet.</p>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="tl-content" style="text-align:right;padding-right:48px">
+        <div class="tl-year">2026</div>
+        <h3 class="tl-h">Pre-Collection FW26</h3>
+        <p class="tl-p">The most refined collection to date. Available now.</p>
+      </div>
+      <div class="timeline-dot"></div>
+    </div>
+  </div>
+</div>
+
+<!-- JOIN CTA -->
+<div class="join-cta">
+  <h2>The Next<br/><em>Chapter</em></h2>
+  <p>Discover the Pre-Collection FW26 — available now in boutiques and online.</p>
+  <div class="join-cta-btns">
+    <a href="shop-men.html" class="btn-white">Shop Man</a>
+    <a href="shop-women.html" class="btn-outline" style="color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.25)">Shop Woman</a>
+    <a href="stores.html" class="btn-outline" style="color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.25)">Find a Boutique</a>
+  </div>
+</div>
+
+<div class="newsletter"><div class="nl-text"><h4>Stay in the Stakkz Universe</h4><p>Early access, private events, and exclusive releases.</p></div><div class="nl-form"><input type="email" placeholder="Your email"/><button onclick="showToast('Subscribed! Welcome.')">Subscribe</button></div></div>
+<footer><div class="footer-grid"><div class="footer-brand"><a class="f-logo" href="index.html">Stakkz</a><p>Luxury crafted with intention.</p><div class="f-social"><a href="#">IG</a><a href="#">TW</a><a href="#">YT</a></div></div><div class="footer-col"><h5>Shop</h5><ul><li><a href="shop-men.html">Man</a></li><li><a href="shop-women.html">Woman</a></li></ul></div><div class="footer-col"><h5>The House</h5><ul><li><a href="about.html">Our Story</a></li><li><a href="#">Craftsmanship</a></li><li><a href="#">Sustainability</a></li><li><a href="#">Careers</a></li></ul></div><div class="footer-col"><h5>Help</h5><ul><li><a href="#">FAQ</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li></ul></div><div class="footer-col"><h5>Stores</h5><ul><li><a href="stores.html">All Locations</a></li></ul></div></div><div class="footer-divider"></div><div class="footer-bottom"><span>© 2026 Stakkz</span><div class="footer-links"><a href="#">Privacy</a><a href="#">Terms</a></div></div></footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

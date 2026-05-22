@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>STAKKZ — New In | Woman</title>
+<link rel="stylesheet" href="css/base.css"/>
+<style>
+.shop-wrapper { display: flex; }
+.product-area { flex: 1; min-width: 0; }
+.product-toolbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 28px; border-bottom: 1px solid var(--border);
+  position: sticky; top: var(--nav-h); background: var(--white); z-index: 50;
+}
+.toolbar-count { font-size: 11px; letter-spacing: 0.08em; color: var(--mid); }
+.toolbar-right { display: flex; align-items: center; gap: 20px; }
+.sort-select {
+  font-family: var(--font-body); font-size: 11px; letter-spacing: 0.1em;
+  text-transform: uppercase; border: none; border-bottom: 1px solid var(--black);
+  padding: 4px 0; background: transparent; color: var(--black); outline: none;
+}
+.grid-toggle { display: flex; gap: 6px; }
+.grid-toggle button {
+  background: none; border: 1px solid var(--border); padding: 5px;
+  display: flex; align-items: center; transition: border-color 0.2s;
+}
+.grid-toggle button.active, .grid-toggle button:hover { border-color: var(--black); }
+.grid-toggle svg { width: 14px; height: 14px; stroke: currentColor; fill: currentColor; display: block; }
+.product-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-left: 1px solid var(--border); border-top: 1px solid var(--border);
+}
+.product-grid.two-col { grid-template-columns: repeat(2, 1fr); }
+.load-more-wrap {
+  padding: 56px 32px; display: flex; flex-direction: column;
+  align-items: center; gap: 18px; border-top: 1px solid var(--border);
+}
+.progress-label { font-size: 11px; letter-spacing: 0.07em; color: var(--mid); }
+.progress-bar { width: 220px; height: 1px; background: var(--border); position: relative; }
+.progress-fill { position: absolute; left: 0; top: 0; height: 100%; background: var(--black); width: 10%; transition: width 0.5s; }
+
+/* Hero — feminine, editorial */
+.hero-w {
+  height: 360px; position: relative; overflow: hidden;
+  display: flex; align-items: flex-end; background: var(--cream);
+}
+.hero-w-shapes {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end;
+}
+.hero-w-content { position: relative; z-index: 1; padding: 52px 64px; }
+.hero-w-kicker { font-size: 9px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+.hero-w-title { font-family: var(--font-display); font-size: clamp(44px,7vw,96px); font-weight: 300; line-height: 0.9; color: var(--black); }
+.hero-w-title em { font-style: italic; }
+
+/* Editorial mid-band */
+.editorial-band {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  height: 280px;
+}
+.ed-band-panel {
+  position: relative; overflow: hidden;
+  display: flex; align-items: flex-end;
+  border-right: 1px solid var(--border); cursor: pointer;
+}
+.ed-band-panel:last-child { border-right: none; }
+.ed-band-bg {
+  position: absolute; inset: 0;
+  transition: transform 0.7s var(--ease);
+}
+.ed-band-panel:hover .ed-band-bg { transform: scale(1.04); }
+.ed-band-panel:nth-child(1) .ed-band-bg { background: linear-gradient(135deg, #2a1218, #1a0a0e); }
+.ed-band-panel:nth-child(2) .ed-band-bg { background: linear-gradient(135deg, #1a1818, #0e1618); }
+.ed-band-overlay { position: absolute; inset: 0; background: linear-gradient(transparent 20%, rgba(0,0,0,0.6)); }
+.ed-band-content { position: relative; z-index: 1; padding: 28px 32px; color: var(--white); }
+.ed-band-label { font-size: 9px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.ed-band-title { font-family: var(--font-display); font-size: clamp(22px,3vw,36px); font-weight: 300; margin-bottom: 14px; }
+.ed-band-link { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.65); border-bottom: 1px solid rgba(255,255,255,0.25); padding-bottom: 2px; }
+
+@media (max-width: 900px) {
+  .filter-sidebar { display: none; }
+  .product-grid { grid-template-columns: repeat(2,1fr); }
+  .editorial-band { grid-template-columns: 1fr; height: auto; }
+  .ed-band-panel { height: 220px; }
+}
+</style>
+</head>
+<body>
+
+<div class="search-overlay" id="searchOverlay"><button class="overlay-close" onclick="closeSearch()">×</button><input type="text" placeholder="Search Stakkz…"/><p class="search-hint">⌘K · Esc to close</p></div>
+<div class="cart-backdrop" id="cartBackdrop" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer"><div class="cart-hd"><h3>Shopping Bag <span class="cart-count">(0)</span></h3><button style="background:none;border:none;font-size:22px;cursor:pointer" onclick="closeCart()">×</button></div><div class="cart-body" id="cartBody"></div><div class="cart-foot" id="cartFoot"></div></div>
+<div class="toast" id="toast"></div>
+
+<div class="top-strip">
+  <div class="ts-links"><a href="stores.html">Stores</a><a href="#">Contact</a></div>
+  <div class="ts-center">Pre-Collection FW26 — <span>Now Available</span></div>
+  <div class="ts-links"><a href="#">EN / USD</a><a href="account.html">Sign In</a></div>
+</div>
+
+<nav class="primary-nav">
+  <div class="nav-gender"><a href="shop-women.html" class="active">Woman</a><a href="shop-men.html">Man</a><a href="#">Kids</a></div>
+  <a class="nav-logo" href="index.html">Stakkz</a>
+  <div class="nav-actions">
+    <button class="nav-btn" onclick="openSearch()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+    <button class="nav-btn"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>
+    <button class="nav-btn" onclick="openCart()" style="position:relative"><svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg><span class="nav-badge cart-badge" style="display:none">0</span></button>
+  </div>
+</nav>
+
+<ul class="main-menu">
+  <li><a href="shop-women.html" class="active">New In</a></li>
+  <li><a href="#">Bags</a>
+    <div class="mega-drop">
+      <div class="mega-col"><h4>Icons</h4><ul><li><a href="#">Peekaboo</a></li><li><a href="#">Baguette</a></li><li><a href="#">First</a></li><li><a href="#">Sunshine</a></li></ul></div>
+      <div class="mega-col"><h4>Styles</h4><ul><li><a href="#">Shoulder</a></li><li><a href="#">Clutch</a></li><li><a href="#">Mini Bags</a></li><li><a href="#">Totes</a></li></ul></div>
+      <div class="mega-col"><h4>Material</h4><ul><li><a href="#">Leather</a></li><li><a href="#">Canvas</a></li><li><a href="#">Exotic</a></li></ul></div>
+      <div class="mega-img" style="background:var(--cream);display:flex;align-items:center;justify-content:center"><svg width="80" height="100" viewBox="0 0 80 100" fill="none" stroke="rgba(184,154,94,0.5)" stroke-width="1"><path d="M15 35 Q15 20 40 18 Q65 20 65 35 L65 85 Q65 95 40 95 Q15 95 15 85 Z"/><path d="M28 18 Q28 8 40 8 Q52 8 52 18"/></svg></div>
+    </div>
+  </li>
+  <li><a href="#">Ready-to-Wear</a></li>
+  <li><a href="#">Shoes</a></li>
+  <li><a href="#">Accessories</a></li>
+  <li><a href="#">Fine Jewellery</a></li>
+  <li><a href="#">Perfumes</a></li>
+  <li><a href="#" style="color:var(--red)">Sale</a></li>
+</ul>
+
+<div class="breadcrumb"><a href="index.html">Home</a><span>›</span><span>Woman</span><span>›</span><span class="current">New In</span></div>
+
+<!-- HERO -->
+<div class="hero-w">
+  <div class="hero-w-shapes">
+    <svg width="55%" height="100%" viewBox="0 0 600 360" fill="none" preserveAspectRatio="xMaxYMid slice">
+      <ellipse cx="420" cy="180" rx="260" ry="260" stroke="rgba(184,154,94,0.08)" stroke-width="1"/>
+      <ellipse cx="420" cy="180" rx="190" ry="190" stroke="rgba(184,154,94,0.07)" stroke-width="1"/>
+      <ellipse cx="420" cy="180" rx="120" ry="120" stroke="rgba(184,154,94,0.1)" stroke-width="1"/>
+      <ellipse cx="420" cy="180" rx="55" ry="55" stroke="rgba(184,154,94,0.15)" stroke-width="1"/>
+      <path d="M160 360 Q280 200 420 180 Q500 170 560 120" stroke="rgba(184,154,94,0.12)" stroke-width="1" fill="none"/>
+    </svg>
+  </div>
+  <div class="hero-w-content">
+    <p class="hero-w-kicker">Pre-Collection — Fall Winter 2026</p>
+    <h1 class="hero-w-title">New In<br/><em>Woman</em></h1>
+  </div>
+</div>
+
+<!-- EDITORIAL BAND (shown between filters and more products) -->
+
+<div class="shop-wrapper">
+  <!-- FILTER SIDEBAR -->
+  <aside class="filter-sidebar">
+    <div class="filter-hd"><h3>Filter</h3><button class="filter-clear" onclick="clearFilters()">Clear All</button></div>
+    <div class="filter-group">
+      <div class="filter-group-hd" onclick="toggleFilterGroup(this)"><h4>Category</h4><svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg></div>
+      <div class="filter-opts">
+        <label class="filter-opt"><input type="checkbox"><span class="filter-check"></span>Bags<span class="filter-count">54</span></label>
+        <label class="filter-opt"><input type="checkbox"><span class="filter-check"></span>Ready-to-Wear<span class="filter-count">71</span></label>
+        <label class="filter-opt"><input type="checkbox"><span class="filter-check"></span>Shoes<span class="filter-count">39</span></label>
+        <label class="filter-opt"><input type="checkbox"><span class="filter-check"></span>Accessories<span class="filter-count">33</span></label>
+        <label class="filter-opt"><input type="checkbox"><span class="filter-check"></span>Fine Jewellery<span class="filter-count">18</span></label>
+      </div>
+    </div>
+    <div class="filter-group">
+      <div class="filter-group-hd" onclick="toggleFilterGroup(this)"><h4>Color</h4><svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg></div>
+      <div class="filter-opts">
+        <label class="filter-opt"><input type="checkbox"><div class="color-dot" style="background:#0a0a0a"></div>Black<span class="filter-count">48</span></label>
+        <label class="filter-opt"><input type="checkbox"><div class="color-dot" style="background:#d4b87a"></div>Gold<span class="filter-count">22</span></label>
+        <label class="filter-opt"><input type="checkbox"><div class="color-dot" style="background:#8b3a4a"></div>Rosewood<span class="filter-count">17</span></label>
+        <label class="filter-opt"><input type="checkbox"><div class="color-dot" style="background:#f5f2ed;border-color:#ccc"></div>Ivory<span class="filter-count">25</span></label>
+        <label class="filter-opt"><input type="checkbox"><div class="color-dot" style="background:#1a3a5c"></div>Navy<span class="filter-count">14</span></label>
+      </div>
+    </div>
+    <div class="filter-group">
+      <div class="filter-group-hd" onclick="toggleFilterGroup(this)"><h4>Size</h4><svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg></div>
+      <div class="filter-opts">
+        <label class="filter-opt"><input type="checkbox"><span class="filter-check"></span>XXS</label>
+        <label class="filter-opt"><input type="checkbox"><span class="filter-check"></span>XS</label>
+        <label class="filter-opt"><input type="checkbox"><span class="filter-check"></span>S</label>
+        <label class="filter-opt"><input type="checkbox"><span class="filter-check"></span>M</label>
+        <label class="filter-opt"><input type="checkbox"><span class="filter-check"></span>L</label>
+        <label class="filter-opt"><input type="checkbox"><span class="filter-check"></span>XL</label>
+      </div>
+    </div>
+    <div class="filter-group">
+      <div class="filter-group-hd" onclick="toggleFilterGroup(this)"><h4>Price</h4><svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg></div>
+      <div class="filter-opts">
+        <label class="filter-opt"><input type="checkbox"><span class="filter-check"></span>Under $500</label>
+        <label class="filter-opt"><input type="checkbox"><span class="filter-check"></span>$500–$2,000</label>
+        <label class="filter-opt"><input type="checkbox"><span class="filter-check"></span>$2,000–$5,000</label>
+        <label class="filter-opt"><input type="checkbox"><span class="filter-check"></span>Over $5,000</label>
+      </div>
+    </div>
+  </aside>
+
+  <!-- PRODUCT AREA -->
+  <div class="product-area">
+    <div class="product-toolbar">
+      <span class="toolbar-count">215 items</span>
+      <div class="toolbar-right">
+        <select class="sort-select">
+          <option>New Arrivals</option>
+          <option>Price: Low to High</option>
+          <option>Price: High to Low</option>
+          <option>Most Popular</option>
+        </select>
+        <div class="grid-toggle">
+          <button class="active" onclick="setGrid(3,this)"><svg viewBox="0 0 15 15"><rect x="0" y="0" width="4" height="4"/><rect x="5.5" y="0" width="4" height="4"/><rect x="11" y="0" width="4" height="4"/><rect x="0" y="5.5" width="4" height="4"/><rect x="5.5" y="5.5" width="4" height="4"/><rect x="11" y="5.5" width="4" height="4"/><rect x="0" y="11" width="4" height="4"/><rect x="5.5" y="11" width="4" height="4"/><rect x="11" y="11" width="4" height="4"/></svg></button>
+          <button onclick="setGrid(2,this)"><svg viewBox="0 0 15 15"><rect x="0" y="0" width="6.5" height="6.5"/><rect x="8.5" y="0" width="6.5" height="6.5"/><rect x="0" y="8.5" width="6.5" height="6.5"/><rect x="8.5" y="8.5" width="6.5" height="6.5"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="product-grid" id="productGrid"></div>
+    <div class="load-more-wrap">
+      <p class="progress-label">You've seen 18 of 215 items</p>
+      <div class="progress-bar"><div class="progress-fill" style="width:8%"></div></div>
+      <button class="btn-outline" onclick="loadMore(this)">Load More</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDITORIAL BAND -->
+<div class="editorial-band">
+  <div class="ed-band-panel" onclick="window.location='product.html'">
+    <div class="ed-band-bg"></div>
+    <div class="ed-band-overlay"></div>
+    <div class="ed-band-content">
+      <p class="ed-band-label">Icons</p>
+      <h3 class="ed-band-title">The Peekaboo<br/>Collection</h3>
+      <span class="ed-band-link">Shop Bags →</span>
+    </div>
+  </div>
+  <div class="ed-band-panel">
+    <div class="ed-band-bg"></div>
+    <div class="ed-band-overlay"></div>
+    <div class="ed-band-content">
+      <p class="ed-band-label">Evening</p>
+      <h3 class="ed-band-title">Silk &<br/>Couture</h3>
+      <span class="ed-band-link">Shop Ready-to-Wear →</span>
+    </div>
+  </div>
+</div>
+
+<div class="usp-strip">
+  <div class="usp-item"><div class="usp-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div class="usp-text"><h5>Free Delivery</h5><p>On orders over $500</p></div></div>
+  <div class="usp-item"><div class="usp-icon"><svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg></div><div class="usp-text"><h5>Free Returns</h5><p>30-day hassle-free</p></div></div>
+  <div class="usp-item"><div class="usp-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div><div class="usp-text"><h5>Secure Checkout</h5><p>SSL encrypted</p></div></div>
+  <div class="usp-item"><div class="usp-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="usp-text"><h5>Boutiques</h5><p>Personal styling</p></div></div>
+</div>
+<div class="newsletter"><div class="nl-text"><h4>Stay in the Stakkz Universe</h4><p>Exclusive access to new arrivals and private events.</p></div><div class="nl-form"><input type="email" placeholder="Your email"/><button onclick="showToast('Subscribed! Welcome.')">Subscribe</button></div></div>
+<footer><div class="footer-grid"><div class="footer-brand"><a class="f-logo" href="index.html">Stakkz</a><p>Luxury crafted with intention.</p><div class="f-social"><a href="#">IG</a><a href="#">TW</a><a href="#">YT</a></div></div><div class="footer-col"><h5>Shop</h5><ul><li><a href="shop-men.html">Man</a></li><li><a href="shop-women.html">Woman</a></li><li><a href="#">Sale</a></li></ul></div><div class="footer-col"><h5>Help</h5><ul><li><a href="#">FAQ</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li></ul></div><div class="footer-col"><h5>Brand</h5><ul><li><a href="about.html">About</a></li><li><a href="#">Careers</a></li></ul></div><div class="footer-col"><h5>Stores</h5><ul><li><a href="stores.html">Locations</a></li></ul></div></div><div class="footer-divider"></div><div class="footer-bottom"><span>© 2026 Stakkz</span><div class="footer-links"><a href="#">Privacy</a><a href="#">Terms</a></div></div></footer>
+
+<script src="js/main.js"></script>
+<script>
+const WOMEN_PRODUCTS = [
+  { id:'stk-w01', name:'Peekaboo Shoulder Bag', cat:'Bags', price:4900, badge:'new', desc:'Selleria leather, hand-stitched', bg:'linear-gradient(135deg,#2a1218,#1a0a0e)', colors:['#8b3a4a','#0a0a0a','#faf9f7'], svg:`<svg width="90" height="110" viewBox="0 0 90 110" fill="none" stroke="rgba(184,154,94,0.5)" stroke-width="0.8"><path d="M15 40 Q15 22 45 20 Q75 22 75 40 L75 90 Q75 102 45 102 Q15 102 15 90 Z"/><path d="M30 20 Q30 10 45 10 Q60 10 60 20"/><line x1="15" y1="60" x2="75" y2="60"/></svg>` },
+  { id:'stk-w02', name:'Silk Evening Gown', cat:'Ready-to-Wear', price:6200, badge:'exclusive', desc:'Duchess satin, draped silhouette', bg:'linear-gradient(135deg,#1c1812,#2a2010)', colors:['#d4b87a','#0a0a0a'], svg:`<svg width="90" height="110" viewBox="0 0 90 110" fill="none" stroke="rgba(184,154,94,0.5)" stroke-width="0.8"><path d="M30 12 Q45 8 60 12 L70 105 L20 105 Z"/><path d="M35 12 Q45 22 55 12"/><line x1="22" y1="65" x2="68" y2="65"/></svg>` },
+  { id:'stk-w03', name:'Leather Ankle Boots', cat:'Shoes', price:1380, badge:'new', desc:'Calfskin, stiletto heel, pointed toe', bg:'linear-gradient(135deg,#0a0a0a,#1a1a1a)', colors:['#0a0a0a','#5c1a2a'], svg:`<svg width="90" height="110" viewBox="0 0 90 110" fill="none" stroke="rgba(184,154,94,0.5)" stroke-width="0.8"><path d="M25 15 L25 80 Q25 100 55 100 L80 100 L80 88 Q55 88 50 80 L50 15 Z"/><line x1="25" y1="65" x2="50" y2="65"/></svg>` },
+  { id:'stk-w04', name:'Gold Cuff Bracelet', cat:'Fine Jewellery', price:2400, badge:'exclusive', desc:'18k yellow gold, logo motif', bg:'linear-gradient(135deg,#1c1608,#2a2010)', colors:['#d4a520'], svg:`<svg width="90" height="110" viewBox="0 0 90 110" fill="none" stroke="rgba(212,165,32,0.7)" stroke-width="0.8"><ellipse cx="45" cy="55" rx="30" ry="18"/><ellipse cx="45" cy="55" rx="22" ry="12"/><path d="M15 55 Q15 40 45 38 Q75 40 75 55"/></svg>` },
+  { id:'stk-w05', name:'Mini Baguette Bag', cat:'Bags', price:2800, badge:'new', desc:'Woven leather, gold FF clasp', bg:'linear-gradient(135deg,#2a1a10,#1c1208)', colors:['#c5a46d','#8b3a4a','#0a0a0a'], svg:`<svg width="90" height="110" viewBox="0 0 90 110" fill="none" stroke="rgba(184,154,94,0.5)" stroke-width="0.8"><rect x="12" y="38" width="66" height="44" rx="8"/><path d="M25 38 Q25 26 45 24 Q65 26 65 38"/><circle cx="45" cy="60" r="8"/></svg>` },
+  { id:'stk-w06', name:'Cashmere Wrap Coat', cat:'Ready-to-Wear', price:4200, badge:'new', desc:'Double-faced cashmere, tie belt', bg:'linear-gradient(135deg,#1a1a1a,#2a2010)', colors:['#c5a46d','#0a0a0a','#8b3a4a'], svg:`<svg width="90" height="110" viewBox="0 0 90 110" fill="none" stroke="rgba(184,154,94,0.5)" stroke-width="0.8"><path d="M10 20 Q10 10 45 8 Q80 10 80 20 L80 108 L10 108 Z"/><path d="M45 8 L28 40"/><path d="M45 8 L62 40"/><line x1="10" y1="50" x2="80" y2="50"/></svg>` },
+  { id:'stk-w07', name:'Platform Slingback', cat:'Shoes', price:980, desc:'Patent leather, platform sole', bg:'linear-gradient(135deg,#0a0a0a,#1a0a0e)', colors:['#0a0a0a','#5c1a2a','#faf9f7'], svg:`<svg width="90" height="110" viewBox="0 0 90 110" fill="none" stroke="rgba(184,154,94,0.5)" stroke-width="0.8"><path d="M8 72 Q8 55 45 50 Q82 55 82 72 Q82 88 45 90 Q8 88 8 72Z"/><path d="M40 50 L55 20 L65 20 L50 50"/><line x1="60" y1="72" x2="80" y2="68"/></svg>` },
+  { id:'stk-w08', name:'Diamond Tennis Necklace', cat:'Fine Jewellery', price:8400, badge:'exclusive', desc:'18k white gold, pavé diamonds', bg:'linear-gradient(135deg,#0a0a0a,#1c1c24)', colors:['#e8e4df'], svg:`<svg width="90" height="110" viewBox="0 0 90 110" fill="none" stroke="rgba(220,220,240,0.7)" stroke-width="0.8"><path d="M15 55 Q15 25 45 22 Q75 25 75 55 Q75 82 45 84 Q15 82 15 55Z" fill="none"/><circle cx="45" cy="22" r="4"/><circle cx="28" cy="30" r="3"/><circle cx="62" cy="30" r="3"/><circle cx="18" cy="50" r="3"/><circle cx="72" cy="50" r="3"/></svg>` },
+  { id:'stk-w09', name:'Leather Gloves', cat:'Accessories', price:450, badge:'new', desc:'Nappa leather, cashmere lining', bg:'linear-gradient(135deg,#1a1208,#2a1a10)', colors:['#8b4513','#0a0a0a','#1a3a1a'], svg:`<svg width="90" height="110" viewBox="0 0 90 110" fill="none" stroke="rgba(184,154,94,0.5)" stroke-width="0.8"><path d="M22 50 L22 28 Q22 20 30 20 Q38 20 38 28 L38 18 Q38 10 46 10 Q54 10 54 18 L54 20 Q54 12 62 12 Q70 12 70 20 L70 50 Q70 80 46 85 Q22 80 22 50Z"/></svg>` },
+  { id:'stk-w10', name:'Silk Scarf', cat:'Accessories', price:380, desc:'Printed twill, hand-rolled edges', bg:'linear-gradient(135deg,#c5a46d22,#2a1a10)', colors:['#c5a46d','#8b3a4a','#1a3a5c'], svg:`<svg width="90" height="110" viewBox="0 0 90 110" fill="none" stroke="rgba(184,154,94,0.5)" stroke-width="0.8"><path d="M15 20 L75 20 L75 90 L15 90 Z"/><line x1="15" y1="40" x2="75" y2="40"/><line x1="15" y1="60" x2="75" y2="60"/><line x1="30" y1="20" x2="30" y2="90"/><line x1="60" y1="20" x2="60" y2="90"/></svg>` },
+  { id:'stk-w11', name:'Leather Belt Bag', cat:'Bags', price:1650, badge:'new', desc:'Leather, adjustable waist strap', bg:'linear-gradient(135deg,#1c1208,#2a2010)', colors:['#c5a46d','#0a0a0a'], svg:`<svg width="90" height="110" viewBox="0 0 90 110" fill="none" stroke="rgba(184,154,94,0.5)" stroke-width="0.8"><rect x="18" y="38" width="54" height="44" rx="5"/><path d="M5 60 L18 60"/><path d="M72 60 L85 60"/><circle cx="45" cy="60" r="7"/></svg>` },
+  { id:'stk-w12', name:'Crepe Midi Dress', cat:'Ready-to-Wear', price:2100, desc:'Silk crepe, midi length, side slit', bg:'linear-gradient(135deg,#0e1618,#1a2428)', colors:['#1a3a5c','#0a0a0a','#8b3a4a'], svg:`<svg width="90" height="110" viewBox="0 0 90 110" fill="none" stroke="rgba(184,154,94,0.5)" stroke-width="0.8"><path d="M28 10 Q45 6 62 10 L75 108 L15 108 Z"/><line x1="28" y1="10" x2="62" y2="10"/><line x1="20" y1="60" x2="70" y2="60"/></svg>` },
+  { id:'stk-w13', name:'Suede Knee Boots', cat:'Shoes', price:1680, badge:'new', desc:'Camel suede, block heel, zip', bg:'linear-gradient(135deg,#2d2010,#1a1208)', colors:['#c5a46d','#0a0a0a','#8b4513'], svg:`<svg width="90" height="110" viewBox="0 0 90 110" fill="none" stroke="rgba(184,154,94,0.5)" stroke-width="0.8"><path d="M28 8 L28 85 Q28 105 52 105 L75 105 L75 92 Q55 92 50 85 L50 8 Z"/><line x1="28" y1="45" x2="50" y2="45"/></svg>` },
+  { id:'stk-w14', name:'Gold Hoop Earrings', cat:'Fine Jewellery', price:1200, desc:'18k gold, logo engraving', bg:'linear-gradient(135deg,#1c1608,#2a2010)', colors:['#d4a520'], svg:`<svg width="90" height="110" viewBox="0 0 90 110" fill="none" stroke="rgba(212,165,32,0.7)" stroke-width="1.2"><circle cx="30" cy="55" r="18"/><circle cx="60" cy="55" r="18"/><circle cx="30" cy="55" r="12"/><circle cx="60" cy="55" r="12"/></svg>` },
+  { id:'stk-w15', name:'Cashmere Lounge Set', cat:'Ready-to-Wear', price:1800, badge:'new', desc:'Fine cashmere, relaxed fit', bg:'linear-gradient(135deg,#e8e3da,#d8d3ca)', colors:['#faf9f7','#c5a46d','#0a0a0a'], svg:`<svg width="90" height="110" viewBox="0 0 90 110" fill="none" stroke="rgba(10,10,10,0.2)" stroke-width="0.8"><rect x="15" y="8" width="60" height="45" rx="4"/><rect x="18" y="58" width="24" height="44" rx="3"/><rect x="48" y="58" width="24" height="44" rx="3"/></svg>` },
+  { id:'stk-w16', name:'Chain Shoulder Bag', cat:'Bags', price:3200, badge:'exclusive', desc:'Quilted leather, gold chain', bg:'linear-gradient(135deg,#1a1212,#0a0808)', colors:['#0a0a0a','#8b3a4a','#d4b87a'], svg:`<svg width="90" height="110" viewBox="0 0 90 110" fill="none" stroke="rgba(184,154,94,0.5)" stroke-width="0.8"><rect x="15" y="32" width="60" height="55" rx="5"/><path d="M30 32 Q20 22 30 15 Q45 10 55 15 Q60 22 60 32" fill="none"/><line x1="25" y1="50" x2="65" y2="50"/><line x1="25" y1="65" x2="65" y2="65"/></svg>` },
+  { id:'stk-w17', name:'Leather Loafers', cat:'Shoes', price:890, badge:'new', desc:'Polished leather, gold bit', bg:'linear-gradient(135deg,#1c1208,#0a0a08)', colors:['#0a0a0a','#8b4513','#faf9f7'], svg:`<svg width="90" height="110" viewBox="0 0 90 110" fill="none" stroke="rgba(184,154,94,0.5)" stroke-width="0.8"><path d="M8 68 Q8 50 45 46 Q82 50 82 68 Q82 84 45 86 Q8 84 8 68Z"/><rect x="32" y="52" width="26" height="8" rx="2"/></svg>` },
+  { id:'stk-w18', name:'Velvet Evening Clutch', cat:'Bags', price:1100, desc:'Silk velvet, logo chain strap', bg:'linear-gradient(135deg,#1a0a1a,#100810)', colors:['#5c1a5c','#0a0a0a','#d4b87a'], svg:`<svg width="90" height="110" viewBox="0 0 90 110" fill="none" stroke="rgba(184,154,94,0.5)" stroke-width="0.8"><rect x="10" y="42" width="70" height="40" rx="6"/><circle cx="45" cy="62" r="8"/><path d="M20 42 Q20 30 45 28 Q70 30 70 42"/></svg>` },
+];
+
+function renderProducts(products) {
+  document.getElementById('productGrid').innerHTML = products.map(p => `
+    <div class="product-card" onclick="window.location='product.html'">
+      <div class="product-img-wrap">
+        <div style="background:${p.bg};width:100%;height:100%;display:flex;align-items:center;justify-content:center;">${p.svg}</div>
+        ${p.badge ? `<div class="product-badge badge-${p.badge}">${p.badge}</div>` : ''}
+        <div class="product-actions">
+          <button class="btn-add-bag" onclick="event.stopPropagation();STAKKZ.addToCart({id:'${p.id}',name:'${p.name}',price:${p.price},color:'${p.colors[0]?'Black':'One Size'}'})">Add to Bag</button>
+          <button class="btn-wishlist" onclick="event.stopPropagation();toggleWish(this,'${p.id}')"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>
+        </div>
+      </div>
+      <div class="product-info">
+        <p class="product-cat">${p.cat}</p>
+        <h3 class="product-name">${p.name}</h3>
+        <p class="product-desc">${p.desc}</p>
+        <p class="product-price">$${p.price.toLocaleString()}</p>
+        <div class="color-swatches">${p.colors.map((c,i)=>`<div class="swatch${i===0?' active':''}" style="background:${c};${c==='#faf9f7'||c==='#e8e4df'?'border-color:#ccc':''}"></div>`).join('')}</div>
+      </div>
+    </div>`).join('');
+}
+renderProducts(WOMEN_PRODUCTS);
+</script>
+</body>
+</html>

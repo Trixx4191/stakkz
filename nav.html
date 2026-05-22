@@ -1,0 +1,76 @@
+<!-- ═══════════════════════════════════════════════
+     STAKKZ — SHARED SHELL  (nav.html)
+     Include this snippet in every page
+     ═══════════════════════════════════════════════ -->
+
+<!-- ── SEARCH OVERLAY ── -->
+<div class="search-overlay" id="searchOverlay">
+  <button class="overlay-close" onclick="closeSearch()">×</button>
+  <input type="text" placeholder="Search Stakkz…" aria-label="Search"/>
+  <p class="search-hint">⌘K · Press Esc to close</p>
+  <div class="search-tags">
+    <span class="search-tag" onclick="this.closest('.search-overlay').querySelector('input').value=this.textContent">New In</span>
+    <span class="search-tag" onclick="this.closest('.search-overlay').querySelector('input').value=this.textContent">Bags</span>
+    <span class="search-tag" onclick="this.closest('.search-overlay').querySelector('input').value=this.textContent">Cashmere</span>
+    <span class="search-tag" onclick="this.closest('.search-overlay').querySelector('input').value=this.textContent">Suits</span>
+    <span class="search-tag" onclick="this.closest('.search-overlay').querySelector('input').value=this.textContent">Shoes</span>
+  </div>
+</div>
+
+<!-- ── CART DRAWER ── -->
+<div class="cart-backdrop" id="cartBackdrop" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-hd">
+    <h3>Shopping Bag <span class="cart-count">(0)</span></h3>
+    <button class="overlay-close" style="position:relative;top:auto;right:auto;font-size:22px;color:var(--black)" onclick="closeCart()">×</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <p>Your bag is empty</p>
+      <a href="shop-men.html">Continue Shopping</a>
+    </div>
+  </div>
+  <div class="cart-foot" id="cartFoot">
+    <button class="btn-checkout" onclick="window.location='checkout.html'">Checkout</button>
+    <p class="cart-note">Complimentary shipping on orders over $500</p>
+  </div>
+</div>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast"></div>
+
+<!-- ── TOP STRIP ── -->
+<div class="top-strip">
+  <div class="ts-links">
+    <a href="stores.html">Find a Store</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="ts-center">Complimentary shipping on orders over <span>$500</span> — Free 30-day returns</div>
+  <div class="ts-links">
+    <a href="#">EN / USD</a>
+    <a href="account.html">Sign In</a>
+  </div>
+</div>
+
+<!-- ── PRIMARY NAV ── -->
+<nav class="primary-nav">
+  <div class="nav-gender">
+    <a href="shop-women.html">Woman</a>
+    <a href="shop-men.html" class="active">Man</a>
+    <a href="#">Kids</a>
+  </div>
+  <a class="nav-logo" href="index.html">Stakkz</a>
+  <div class="nav-actions">
+    <button class="nav-btn" onclick="openSearch()" aria-label="Search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+    <button class="nav-btn" aria-label="Wishlist">
+      <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+    </button>
+    <button class="nav-btn" onclick="openCart()" aria-label="Shopping bag" style="position:relative">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <span class="nav-badge cart-badge" style="display:none">0</span>
+    </button>
+  </div>
+</nav>

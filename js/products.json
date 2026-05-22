@@ -1,0 +1,333 @@
+{
+  "products": [
+    {
+      "id": "stk-001",
+      "name": "Leather Messenger Bag",
+      "category": "Bags",
+      "gender": "man",
+      "price": 3450,
+      "badge": "new",
+      "desc": "Black calfskin leather, gold-tone hardware",
+      "colors": [
+        { "name": "Black", "hex": "#0a0a0a" },
+        { "name": "Brown", "hex": "#8b4513" },
+        { "name": "Navy", "hex": "#1a3a5c" }
+      ],
+      "images": ["bags-01.jpg"],
+      "bgColor": "#1a1510",
+      "tags": ["bags", "leather", "new-in"]
+    },
+    {
+      "id": "stk-002",
+      "name": "Double-Breasted Blazer",
+      "category": "Ready-to-Wear",
+      "gender": "man",
+      "price": 2980,
+      "badge": "exclusive",
+      "desc": "Camel wool blend, structured silhouette",
+      "colors": [
+        { "name": "Camel", "hex": "#c5a46d" },
+        { "name": "Black", "hex": "#0a0a0a" }
+      ],
+      "images": ["rtw-01.jpg"],
+      "bgColor": "#2d2418",
+      "tags": ["ready-to-wear", "blazer", "new-in"]
+    },
+    {
+      "id": "stk-003",
+      "name": "Leather Derby Shoes",
+      "category": "Shoes",
+      "gender": "man",
+      "price": 1290,
+      "badge": "new",
+      "desc": "Dark brown polished leather, leather sole",
+      "colors": [
+        { "name": "Dark Brown", "hex": "#3d2010" },
+        { "name": "Black", "hex": "#0a0a0a" },
+        { "name": "Tan", "hex": "#c5a46d" }
+      ],
+      "images": ["shoes-01.jpg"],
+      "bgColor": "#1c2e1c",
+      "tags": ["shoes", "leather", "new-in"]
+    },
+    {
+      "id": "stk-004",
+      "name": "Monogram Belt",
+      "category": "Accessories",
+      "gender": "man",
+      "price": 650,
+      "desc": "Logo jacquard with leather trim, gold buckle",
+      "colors": [
+        { "name": "Camel/Black", "hex": "#c5a46d" },
+        { "name": "Black", "hex": "#0a0a0a" }
+      ],
+      "images": ["acc-01.jpg"],
+      "bgColor": "#1c1812",
+      "tags": ["accessories", "belts", "new-in"]
+    },
+    {
+      "id": "stk-005",
+      "name": "Cashmere Overcoat",
+      "category": "Ready-to-Wear",
+      "gender": "man",
+      "price": 5200,
+      "badge": "new",
+      "desc": "Midnight navy, oversized silhouette",
+      "colors": [
+        { "name": "Navy", "hex": "#1a3a5c" },
+        { "name": "Black", "hex": "#0a0a0a" },
+        { "name": "Grey", "hex": "#6b6560" }
+      ],
+      "images": ["rtw-02.jpg"],
+      "bgColor": "#1a1a2e",
+      "tags": ["ready-to-wear", "coats", "new-in"]
+    },
+    {
+      "id": "stk-006",
+      "name": "Acetate Sunglasses",
+      "category": "Accessories",
+      "gender": "man",
+      "price": 490,
+      "desc": "Acetate frame, gradient lenses, gold detail",
+      "colors": [
+        { "name": "Tortoise", "hex": "#5c3a10" },
+        { "name": "Black", "hex": "#0a0a0a" }
+      ],
+      "images": ["acc-02.jpg"],
+      "bgColor": "#2a1a10",
+      "tags": ["accessories", "sunglasses"]
+    },
+    {
+      "id": "stk-007",
+      "name": "Logo Nylon Backpack",
+      "category": "Bags",
+      "gender": "man",
+      "price": 1850,
+      "badge": "new",
+      "desc": "Technical nylon, leather trims, signature logo",
+      "colors": [
+        { "name": "Black", "hex": "#0a0a0a" },
+        { "name": "Navy", "hex": "#1a3a5c" }
+      ],
+      "images": ["bags-02.jpg"],
+      "bgColor": "#181818",
+      "tags": ["bags", "backpacks", "new-in"]
+    },
+    {
+      "id": "stk-008",
+      "name": "Silk Dress Shirt",
+      "category": "Ready-to-Wear",
+      "gender": "man",
+      "price": 1100,
+      "salePrice": 770,
+      "badge": "sale",
+      "desc": "Ivory pure silk, French cuffs, hidden buttons",
+      "colors": [
+        { "name": "Ivory", "hex": "#faf9f7" },
+        { "name": "Navy", "hex": "#1a3a5c" },
+        { "name": "Gold", "hex": "#c5a46d" }
+      ],
+      "images": ["rtw-03.jpg"],
+      "bgColor": "#f5f2ed",
+      "tags": ["ready-to-wear", "shirts"]
+    },
+    {
+      "id": "stk-009",
+      "name": "Suede Chelsea Boots",
+      "category": "Shoes",
+      "gender": "man",
+      "price": 1480,
+      "badge": "new",
+      "desc": "Dark green suede, elastic gusset, block heel",
+      "colors": [
+        { "name": "Forest", "hex": "#1a3a1a" },
+        { "name": "Black", "hex": "#0a0a0a" },
+        { "name": "Cognac", "hex": "#8b4513" }
+      ],
+      "images": ["shoes-02.jpg"],
+      "bgColor": "#0a1a0a",
+      "tags": ["shoes", "boots", "new-in"]
+    },
+    {
+      "id": "stk-010",
+      "name": "Cashmere Turtleneck",
+      "category": "Ready-to-Wear",
+      "gender": "man",
+      "price": 890,
+      "badge": "new",
+      "desc": "Fine cashmere ribbed knit, slim fit",
+      "colors": [
+        { "name": "Camel", "hex": "#c5a46d" },
+        { "name": "Black", "hex": "#0a0a0a" },
+        { "name": "Grey", "hex": "#6b6560" },
+        { "name": "Ivory", "hex": "#faf9f7" }
+      ],
+      "images": ["rtw-04.jpg"],
+      "bgColor": "#2d2418",
+      "tags": ["ready-to-wear", "knitwear", "new-in"]
+    },
+    {
+      "id": "stk-011",
+      "name": "Leather Card Holder",
+      "category": "Accessories",
+      "gender": "man",
+      "price": 320,
+      "desc": "Grained calfskin, 4 card slots, logo emboss",
+      "colors": [
+        { "name": "Black", "hex": "#0a0a0a" },
+        { "name": "Brown", "hex": "#8b4513" },
+        { "name": "Navy", "hex": "#1a3a5c" }
+      ],
+      "images": ["acc-03.jpg"],
+      "bgColor": "#1a1a1a",
+      "tags": ["accessories", "wallets"]
+    },
+    {
+      "id": "stk-012",
+      "name": "Logo Tote Bag",
+      "category": "Bags",
+      "gender": "man",
+      "price": 2100,
+      "badge": "exclusive",
+      "desc": "Canvas with leather handles, logo print",
+      "colors": [
+        { "name": "Natural/Black", "hex": "#d4c8b4" },
+        { "name": "All Black", "hex": "#0a0a0a" }
+      ],
+      "images": ["bags-03.jpg"],
+      "bgColor": "#2a2416",
+      "tags": ["bags", "totes", "new-in"]
+    },
+    {
+      "id": "stk-013",
+      "name": "Wool Trousers",
+      "category": "Ready-to-Wear",
+      "gender": "man",
+      "price": 1200,
+      "desc": "Tailored wool, pleated front, straight leg",
+      "colors": [
+        { "name": "Charcoal", "hex": "#3d3d3d" },
+        { "name": "Navy", "hex": "#1a3a5c" },
+        { "name": "Camel", "hex": "#c5a46d" }
+      ],
+      "images": ["rtw-05.jpg"],
+      "bgColor": "#1c1c1c",
+      "tags": ["ready-to-wear", "trousers"]
+    },
+    {
+      "id": "stk-014",
+      "name": "Leather Sneakers",
+      "category": "Shoes",
+      "gender": "man",
+      "price": 750,
+      "badge": "new",
+      "desc": "White calfskin leather, logo tab, rubber sole",
+      "colors": [
+        { "name": "White", "hex": "#faf9f7" },
+        { "name": "Black", "hex": "#0a0a0a" }
+      ],
+      "images": ["shoes-03.jpg"],
+      "bgColor": "#e8e4df",
+      "tags": ["shoes", "sneakers", "new-in"]
+    },
+    {
+      "id": "stk-015",
+      "name": "Silk Pocket Square",
+      "category": "Accessories",
+      "gender": "man",
+      "price": 195,
+      "desc": "Printed silk twill, hand-rolled edges",
+      "colors": [
+        { "name": "Gold Print", "hex": "#c5a46d" },
+        { "name": "Blue Print", "hex": "#1a3a5c" }
+      ],
+      "images": ["acc-04.jpg"],
+      "bgColor": "#c5a46d33",
+      "tags": ["accessories", "pocket-squares"]
+    },
+    {
+      "id": "stk-016",
+      "name": "Structured Suit",
+      "category": "Ready-to-Wear",
+      "gender": "man",
+      "price": 4800,
+      "badge": "exclusive",
+      "desc": "Super 130s wool, peak lapels, two-piece",
+      "colors": [
+        { "name": "Midnight", "hex": "#0a0a1a" },
+        { "name": "Charcoal", "hex": "#3d3d3d" }
+      ],
+      "images": ["rtw-06.jpg"],
+      "bgColor": "#0a0a1a",
+      "tags": ["ready-to-wear", "suits", "new-in"]
+    },
+    {
+      "id": "stk-w01",
+      "name": "Peekaboo Bag",
+      "category": "Bags",
+      "gender": "woman",
+      "price": 4900,
+      "badge": "new",
+      "desc": "Selleria leather with hand-stitched details",
+      "colors": [
+        { "name": "Rosewood", "hex": "#8b3a4a" },
+        { "name": "Black", "hex": "#0a0a0a" },
+        { "name": "Ivory", "hex": "#faf9f7" }
+      ],
+      "images": ["w-bags-01.jpg"],
+      "bgColor": "#2a1218",
+      "tags": ["bags", "leather", "new-in"]
+    },
+    {
+      "id": "stk-w02",
+      "name": "Silk Evening Gown",
+      "category": "Ready-to-Wear",
+      "gender": "woman",
+      "price": 6200,
+      "badge": "exclusive",
+      "desc": "Duchess satin silk, draped silhouette",
+      "colors": [
+        { "name": "Champagne", "hex": "#d4b87a" },
+        { "name": "Black", "hex": "#0a0a0a" }
+      ],
+      "images": ["w-rtw-01.jpg"],
+      "bgColor": "#1c1812",
+      "tags": ["ready-to-wear", "gowns", "new-in"]
+    },
+    {
+      "id": "stk-w03",
+      "name": "Leather Ankle Boots",
+      "category": "Shoes",
+      "gender": "woman",
+      "price": 1380,
+      "badge": "new",
+      "desc": "Black calfskin, stiletto heel, pointed toe",
+      "colors": [
+        { "name": "Black", "hex": "#0a0a0a" },
+        { "name": "Burgundy", "hex": "#5c1a2a" }
+      ],
+      "images": ["w-shoes-01.jpg"],
+      "bgColor": "#0a0a0a",
+      "tags": ["shoes", "boots", "new-in"]
+    },
+    {
+      "id": "stk-w04",
+      "name": "Gold Cuff Bracelet",
+      "category": "Fine Jewellery",
+      "gender": "woman",
+      "price": 2400,
+      "badge": "exclusive",
+      "desc": "18k yellow gold, logo motif",
+      "colors": [
+        { "name": "Yellow Gold", "hex": "#d4a520" }
+      ],
+      "images": ["jewellery-01.jpg"],
+      "bgColor": "#1c1608",
+      "tags": ["jewellery", "new-in"]
+    }
+  ],
+  "categories": {
+    "man": ["New In", "Bags", "Ready-to-Wear", "Shoes", "Accessories", "Perfumes"],
+    "woman": ["New In", "Bags", "Ready-to-Wear", "Shoes", "Accessories", "Fine Jewellery", "Perfumes"]
+  }
+}

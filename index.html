@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>STAKKZ — Luxury Fashion House</title>
+<link rel="stylesheet" href="css/base.css"/>
+<style>
+/* ── HERO ── */
+.hero {
+  height: 100vh; min-height: 700px; position: relative;
+  display: flex; align-items: center; overflow: hidden;
+  background: var(--black);
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 70% 40%, #1c1812 0%, #0a0a0a 60%);
+}
+.hero-grid-pattern {
+  position: absolute; inset: 0; opacity: 0.04;
+  background-image:
+    linear-gradient(var(--gold) 1px, transparent 1px),
+    linear-gradient(90deg, var(--gold) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+.hero-orbs {
+  position: absolute; right: 0; top: 0; width: 55%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-orb {
+  position: absolute; border-radius: 50%;
+  border: 1px solid rgba(184,154,94,0.15);
+  animation: rotate 40s linear infinite;
+}
+.hero-orb:nth-child(1) { width: 680px; height: 680px; }
+.hero-orb:nth-child(2) { width: 480px; height: 480px; animation-duration: 28s; animation-direction: reverse; border-color: rgba(184,154,94,0.1); }
+.hero-orb:nth-child(3) { width: 300px; height: 300px; animation-duration: 18s; border-color: rgba(184,154,94,0.2); }
+@keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.hero-content {
+  position: relative; z-index: 2; padding: 0 80px;
+  max-width: 700px;
+}
+.hero-kicker {
+  font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 20px;
+  animation: fadeUp 0.8s ease both;
+}
+.hero-title {
+  font-family: var(--font-display); font-weight: 300;
+  font-size: clamp(64px, 10vw, 140px); line-height: 0.88;
+  color: var(--white); margin-bottom: 32px;
+  animation: fadeUp 0.8s 0.1s ease both;
+}
+.hero-title em { font-style: italic; color: var(--gold); }
+.hero-body {
+  font-size: 13px; letter-spacing: 0.07em; color: rgba(255,255,255,0.5);
+  line-height: 1.9; max-width: 380px; margin-bottom: 40px;
+  animation: fadeUp 0.8s 0.2s ease both;
+}
+.hero-ctas {
+  display: flex; gap: 16px;
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+.hero-scroll {
+  position: absolute; bottom: 40px; left: 80px;
+  display: flex; align-items: center; gap: 12px;
+  color: rgba(255,255,255,0.35); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+}
+.hero-scroll-line {
+  width: 40px; height: 1px; background: rgba(255,255,255,0.2);
+  position: relative; overflow: hidden;
+}
+.hero-scroll-line::after {
+  content: ''; position: absolute; left: -100%; top: 0;
+  width: 100%; height: 100%; background: var(--gold);
+  animation: scrollLine 2s ease infinite;
+}
+@keyframes scrollLine { 0% { left:-100%; } 100% { left:100%; } }
+
+/* ── MARQUEE ── */
+.marquee-strip {
+  background: var(--gold); overflow: hidden; padding: 14px 0;
+  border-top: 1px solid rgba(0,0,0,0.1); border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+.marquee-track {
+  display: flex; gap: 60px; width: max-content;
+  animation: marquee 28s linear infinite;
+}
+.marquee-track span {
+  font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--white); white-space: nowrap; font-weight: 500;
+}
+.marquee-track .dot { color: rgba(255,255,255,0.5); }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ── FEATURED CATEGORIES ── */
+.categories-section { padding: 100px 0 0; }
+.section-hd { text-align: center; padding: 0 40px 60px; }
+.section-kicker { font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+.section-title { font-family: var(--font-display); font-size: clamp(32px, 4vw, 56px); font-weight: 300; }
+
+.cat-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+.cat-card {
+  position: relative; aspect-ratio: 3/4; overflow: hidden;
+  display: flex; align-items: flex-end; cursor: pointer;
+  border-right: 1px solid var(--border);
+}
+.cat-card:last-child { border-right: none; }
+.cat-bg {
+  position: absolute; inset: 0;
+  transition: transform 0.8s var(--ease);
+}
+.cat-card:hover .cat-bg { transform: scale(1.05); }
+.cat-card:nth-child(1) .cat-bg { background: linear-gradient(160deg, #1a1510 0%, #2d2418 100%); }
+.cat-card:nth-child(2) .cat-bg { background: linear-gradient(160deg, #0f1a0f 0%, #1c2e1c 100%); }
+.cat-card:nth-child(3) .cat-bg { background: linear-gradient(160deg, #0a0a1a 0%, #1a1a2e 100%); }
+.cat-geometry {
+  position: absolute; inset: 0; opacity: 0.12;
+  display: flex; align-items: center; justify-content: center;
+}
+.cat-content {
+  position: relative; z-index: 1; padding: 32px;
+  width: 100%; background: linear-gradient(transparent, rgba(0,0,0,0.7));
+}
+.cat-label { font-size: 9px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.cat-title { font-family: var(--font-display); font-size: clamp(24px, 3vw, 40px); font-weight: 300; color: var(--white); margin-bottom: 16px; }
+.cat-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: rgba(255,255,255,0.6); transition: color 0.2s;
+  border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 3px;
+}
+.cat-card:hover .cat-link { color: var(--gold); border-color: var(--gold); }
+
+/* ── EDITORIAL GRID ── */
+.editorial { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--border); }
+.ed-panel {
+  position: relative; height: 520px; overflow: hidden;
+  display: flex; align-items: flex-end;
+  border-right: 1px solid var(--border); cursor: pointer;
+}
+.ed-panel:last-child { border-right: none; }
+.ed-bg {
+  position: absolute; inset: 0;
+  transition: transform 0.8s var(--ease);
+}
+.ed-panel:hover .ed-bg { transform: scale(1.04); }
+.ed-panel:nth-child(1) .ed-bg { background: linear-gradient(135deg, #1a1510, #2a2010); }
+.ed-panel:nth-child(2) .ed-bg { background: linear-gradient(135deg, #0a1020, #101828); }
+.ed-overlay { position: absolute; inset: 0; background: linear-gradient(transparent 30%, rgba(0,0,0,0.65)); }
+.ed-content { position: relative; z-index: 2; padding: 40px; color: var(--white); }
+.ed-kicker { font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+.ed-title { font-family: var(--font-display); font-size: clamp(28px,3.5vw,48px); font-weight: 300; margin-bottom: 20px; line-height: 1.05; }
+.ed-geo {
+  position: absolute; top: 0; right: 0; width: 60%; height: 100%;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+
+/* ── FEATURED PRODUCTS ── */
+.products-section { padding: 80px 0; }
+.products-section .section-hd { padding-bottom: 40px; }
+.feat-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-left: 1px solid var(--border); border-top: 1px solid var(--border);
+}
+
+/* ── BRAND STORY ── */
+.brand-story {
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: 600px; border-top: 1px solid var(--border);
+}
+.story-left {
+  background: var(--black); padding: 80px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.story-left .story-kicker { font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+.story-left h2 { font-family: var(--font-display); font-size: clamp(36px,4vw,60px); font-weight: 300; color: var(--white); line-height: 1.05; margin-bottom: 24px; }
+.story-left p { font-size: 13px; letter-spacing: 0.06em; color: rgba(255,255,255,0.5); line-height: 1.9; margin-bottom: 36px; }
+.story-right {
+  background: var(--cream); display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.story-pattern {
+  position: absolute; inset: 0; opacity: 0.06;
+  background-image: repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%);
+  background-size: 24px 24px;
+}
+.story-monogram {
+  position: relative; z-index: 1;
+  font-family: var(--font-display); font-size: 220px; font-weight: 300;
+  color: rgba(184,154,94,0.15); line-height: 1; letter-spacing: -0.02em;
+  user-select: none;
+}
+
+/* ── PRESS LOGOS ── */
+.press-strip {
+  padding: 48px 80px; border-top: 1px solid var(--border);
+  display: flex; align-items: center; gap: 60px; justify-content: center;
+  overflow: hidden;
+}
+.press-label { font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--mid); flex-shrink: 0; }
+.press-logos { display: flex; gap: 48px; align-items: center; }
+.press-logo { font-family: var(--font-display); font-size: 18px; letter-spacing: 0.1em; color: var(--border); font-style: italic; }
+
+@media (max-width: 900px) {
+  .cat-grid { grid-template-columns: 1fr; }
+  .cat-card { aspect-ratio: 4/3; }
+  .brand-story { grid-template-columns: 1fr; }
+  .feat-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-content { padding: 0 32px; }
+  .press-strip { padding: 32px 24px; gap: 24px; }
+  .press-logos { gap: 24px; }
+  .editorial { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- OVERLAYS + NAV (from nav.html) -->
+<div class="search-overlay" id="searchOverlay">
+  <button class="overlay-close" onclick="closeSearch()">×</button>
+  <input type="text" placeholder="Search Stakkz…"/>
+  <p class="search-hint">⌘K · Press Esc to close</p>
+  <div class="search-tags">
+    <span class="search-tag">New In</span><span class="search-tag">Bags</span>
+    <span class="search-tag">Cashmere</span><span class="search-tag">Suits</span>
+  </div>
+</div>
+<div class="cart-backdrop" id="cartBackdrop" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-hd">
+    <h3>Shopping Bag <span class="cart-count">(0)</span></h3>
+    <button style="background:none;border:none;font-size:22px;cursor:pointer" onclick="closeCart()">×</button>
+  </div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-foot" id="cartFoot">
+    <button class="btn-checkout" onclick="window.location='checkout.html'">Checkout</button>
+    <p class="cart-note">Complimentary shipping on orders over $500</p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<div class="top-strip">
+  <div class="ts-links"><a href="stores.html">Find a Store</a><a href="#">Contact</a></div>
+  <div class="ts-center">Pre-Collection FW26 — <span>New Arrivals</span> Now Available</div>
+  <div class="ts-links"><a href="#">EN / USD</a><a href="account.html">Sign In</a></div>
+</div>
+
+<nav class="primary-nav">
+  <div class="nav-gender">
+    <a href="shop-women.html">Woman</a>
+    <a href="shop-men.html">Man</a>
+    <a href="#">Kids</a>
+  </div>
+  <a class="nav-logo" href="index.html">Stakkz</a>
+  <div class="nav-actions">
+    <button class="nav-btn" onclick="openSearch()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+    <button class="nav-btn"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>
+    <button class="nav-btn" onclick="openCart()" style="position:relative">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <span class="nav-badge cart-badge" style="display:none">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-pattern"></div>
+  <div class="hero-orbs">
+    <div class="hero-orb"></div>
+    <div class="hero-orb"></div>
+    <div class="hero-orb"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-kicker">Pre-Collection — Fall Winter 2026</p>
+    <h1 class="hero-title">The<br/><em>Art</em><br/>of Now</h1>
+    <p class="hero-body">A new chapter in luxury. Stakkz presents its Pre-Collection FW26 — where heritage craft meets contemporary vision.</p>
+    <div class="hero-ctas">
+      <a href="shop-men.html" class="btn-white">Discover Man</a>
+      <a href="shop-women.html" class="btn-outline" style="color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.25)">Discover Woman</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>New Arrivals</span><span class="dot">·</span>
+    <span>Pre-Collection FW26</span><span class="dot">·</span>
+    <span>Free Shipping Over $500</span><span class="dot">·</span>
+    <span>Complimentary Returns</span><span class="dot">·</span>
+    <span>New Arrivals</span><span class="dot">·</span>
+    <span>Pre-Collection FW26</span><span class="dot">·</span>
+    <span>Free Shipping Over $500</span><span class="dot">·</span>
+    <span>Complimentary Returns</span><span class="dot">·</span>
+    <span>New Arrivals</span><span class="dot">·</span>
+    <span>Pre-Collection FW26</span><span class="dot">·</span>
+    <span>Free Shipping Over $500</span><span class="dot">·</span>
+    <span>Complimentary Returns</span><span class="dot">·</span>
+  </div>
+</div>
+
+<!-- FEATURED CATEGORIES -->
+<section class="categories-section">
+  <div class="section-hd">
+    <p class="section-kicker">Explore</p>
+    <h2 class="section-title">The Collections</h2>
+  </div>
+  <div class="cat-grid">
+    <div class="cat-card" onclick="window.location='shop-men.html'">
+      <div class="cat-bg"></div>
+      <div class="cat-geometry">
+        <svg width="300" height="400" viewBox="0 0 300 400" fill="none" stroke="rgba(184,154,94,0.6)" stroke-width="0.6">
+          <rect x="60" y="40" width="180" height="320" rx="4"/>
+          <line x1="80" y1="120" x2="220" y2="120"/>
+          <line x1="80" y1="160" x2="220" y2="160"/>
+          <line x1="80" y1="200" x2="180" y2="200"/>
+          <circle cx="150" cy="320" r="20"/>
+        </svg>
+      </div>
+      <div class="cat-content">
+        <p class="cat-label">New In</p>
+        <h3 class="cat-title">Man</h3>
+        <a href="shop-men.html" class="cat-link">Shop Now →</a>
+      </div>
+    </div>
+    <div class="cat-card" onclick="window.location='shop-women.html'">
+      <div class="cat-bg"></div>
+      <div class="cat-geometry">
+        <svg width="300" height="400" viewBox="0 0 300 400" fill="none" stroke="rgba(184,154,94,0.6)" stroke-width="0.6">
+          <path d="M150 40 Q200 80 220 150 Q240 220 200 300 Q170 360 150 380 Q130 360 100 300 Q60 220 80 150 Q100 80 150 40Z"/>
+          <ellipse cx="150" cy="200" rx="40" ry="60"/>
+        </svg>
+      </div>
+      <div class="cat-content">
+        <p class="cat-label">New In</p>
+        <h3 class="cat-title">Woman</h3>
+        <a href="shop-women.html" class="cat-link">Shop Now →</a>
+      </div>
+    </div>
+    <div class="cat-card" onclick="window.location='product.html'">
+      <div class="cat-bg"></div>
+      <div class="cat-geometry">
+        <svg width="300" height="400" viewBox="0 0 300 400" fill="none" stroke="rgba(184,154,94,0.6)" stroke-width="0.6">
+          <rect x="80" y="100" width="140" height="100" rx="12"/>
+          <path d="M100 100 L100 80 Q150 60 200 80 L200 100"/>
+          <circle cx="120" cy="150" r="15"/>
+          <circle cx="180" cy="150" r="15"/>
+        </svg>
+      </div>
+      <div class="cat-content">
+        <p class="cat-label">Icons</p>
+        <h3 class="cat-title">Bags</h3>
+        <a href="product.html" class="cat-link">Shop Now →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="products-section" style="border-top:1px solid var(--border)">
+  <div class="section-hd">
+    <p class="section-kicker">Curated</p>
+    <h2 class="section-title">New Arrivals</h2>
+  </div>
+  <div class="feat-grid" id="featuredProducts"></div>
+  <div style="text-align:center;padding:48px">
+    <a href="shop-men.html" class="btn-outline">View All New In</a>
+  </div>
+</section>
+
+<!-- EDITORIAL -->
+<div class="editorial">
+  <div class="ed-panel" onclick="window.location='shop-men.html'">
+    <div class="ed-bg"></div>
+    <div class="ed-overlay"></div>
+    <div class="ed-geo">
+      <svg width="100%" height="100%" viewBox="0 0 400 520" fill="none" stroke="rgba(184,154,94,0.12)" stroke-width="1">
+        <circle cx="300" cy="200" r="250"/>
+        <circle cx="300" cy="200" r="180"/>
+        <circle cx="300" cy="200" r="100"/>
+      </svg>
+    </div>
+    <div class="ed-content">
+      <p class="ed-kicker">The Wardrobe</p>
+      <h2 class="ed-title">Tailoring<br/>Redefined</h2>
+      <a href="shop-men.html" class="btn-ghost" style="color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.3)">Explore Ready-to-Wear</a>
+    </div>
+  </div>
+  <div class="ed-panel" onclick="window.location='product.html'">
+    <div class="ed-bg"></div>
+    <div class="ed-overlay"></div>
+    <div class="ed-geo">
+      <svg width="100%" height="100%" viewBox="0 0 400 520" fill="none" stroke="rgba(184,154,94,0.1)" stroke-width="1">
+        <rect x="100" y="100" width="200" height="320" rx="4"/>
+        <rect x="120" y="120" width="160" height="280" rx="2"/>
+        <line x1="140" y1="200" x2="260" y2="200"/>
+        <line x1="140" y1="240" x2="260" y2="240"/>
+      </svg>
+    </div>
+    <div class="ed-content">
+      <p class="ed-kicker">The Icons</p>
+      <h2 class="ed-title">Bags &<br/>Leather Goods</h2>
+      <a href="product.html" class="btn-ghost" style="color:rgba(255,255,255,0.7);border-color:rgba(255,255,255,0.3)">Discover the Edit</a>
+    </div>
+  </div>
+</div>
+
+<!-- BRAND STORY -->
+<div class="brand-story">
+  <div class="story-left">
+    <p class="story-kicker">The House</p>
+    <h2>Craft Without<br/>Compromise</h2>
+    <p>At Stakkz, every piece begins with a question: what would endure? Our ateliers work with the world's finest materials — sourced with intention, crafted by hand, designed to last generations.</p>
+    <a href="about.html" class="btn-white" style="align-self:flex-start">Our Story</a>
+  </div>
+  <div class="story-right">
+    <div class="story-pattern"></div>
+    <div class="story-monogram">S</div>
+  </div>
+</div>
+
+<!-- PRESS -->
+<div class="press-strip">
+  <span class="press-label">As seen in</span>
+  <div class="press-logos">
+    <span class="press-logo">Vogue</span>
+    <span class="press-logo">GQ</span>
+    <span class="press-logo">Esquire</span>
+    <span class="press-logo">WSJ</span>
+    <span class="press-logo">Harper's</span>
+  </div>
+</div>
+
+<!-- USP -->
+<div class="usp-strip">
+  <div class="usp-item"><div class="usp-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div class="usp-text"><h5>Free Delivery</h5><p>Complimentary on orders over $500</p></div></div>
+  <div class="usp-item"><div class="usp-icon"><svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg></div><div class="usp-text"><h5>Free Returns</h5><p>30-day hassle-free returns</p></div></div>
+  <div class="usp-item"><div class="usp-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div><div class="usp-text"><h5>Secure Payment</h5><p>SSL encrypted checkout</p></div></div>
+  <div class="usp-item"><div class="usp-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="usp-text"><h5>Boutiques</h5><p>Personal styling available in-store</p></div></div>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <div class="nl-text">
+    <h4>Stay in the Stakkz Universe</h4>
+    <p>Exclusive access to new arrivals, private events, and member sales.</p>
+  </div>
+  <div class="nl-form">
+    <input type="email" placeholder="Your email address"/>
+    <button onclick="showToast('Subscribed! Welcome to Stakkz.')">Subscribe</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="f-logo" href="index.html">Stakkz</a>
+      <p>A house of refined luxury. Crafted with intention, worn with purpose.</p>
+      <div class="f-social"><a href="#">IG</a><a href="#">TW</a><a href="#">YT</a><a href="#">PT</a></div>
+    </div>
+    <div class="footer-col"><h5>Shop</h5><ul><li><a href="shop-men.html">Man</a></li><li><a href="shop-women.html">Woman</a></li><li><a href="shop-men.html">New In</a></li><li><a href="#">Sale</a></li></ul></div>
+    <div class="footer-col"><h5>Help</h5><ul><li><a href="#">FAQ</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">Size Guide</a></li></ul></div>
+    <div class="footer-col"><h5>Brand</h5><ul><li><a href="about.html">About</a></li><li><a href="#">Craftsmanship</a></li><li><a href="#">Sustainability</a></li><li><a href="#">Careers</a></li></ul></div>
+    <div class="footer-col"><h5>Boutiques</h5><ul><li><a href="stores.html">New York</a></li><li><a href="stores.html">Los Angeles</a></li><li><a href="stores.html">London</a></li><li><a href="stores.html">Paris</a></li></ul></div>
+  </div>
+  <div class="footer-divider"></div>
+  <div class="footer-bottom">
+    <span>© 2026 Stakkz. All rights reserved.</span>
+    <div class="footer-links"><a href="#">Privacy</a><a href="#">Cookies</a><a href="#">Terms</a></div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+// Render featured products from product data
+const featured = [
+  { id:'stk-001', name:'Leather Messenger Bag', cat:'Bags', price:3450, badge:'new', desc:'Black calfskin leather', bg:'linear-gradient(135deg,#1a1510,#2d2418)', colors:['#0a0a0a','#8b4513','#1a3a5c'] },
+  { id:'stk-002', name:'Double-Breasted Blazer', cat:'Ready-to-Wear', price:2980, badge:'exclusive', desc:'Camel wool blend', bg:'linear-gradient(135deg,#2d2418,#c5a46d22)', colors:['#c5a46d','#0a0a0a'] },
+  { id:'stk-005', name:'Cashmere Overcoat', cat:'Ready-to-Wear', price:5200, badge:'new', desc:'Midnight navy cashmere', bg:'linear-gradient(135deg,#1a1a2e,#0a0a1a)', colors:['#1a3a5c','#0a0a0a','#6b6560'] },
+  { id:'stk-010', name:'Cashmere Turtleneck', cat:'Ready-to-Wear', price:890, badge:'new', desc:'Fine ribbed knit, slim fit', bg:'linear-gradient(135deg,#2d2418,#1a1208)', colors:['#c5a46d','#0a0a0a','#6b6560','#faf9f7'] },
+];
+
+const svgs = [
+  `<svg width="100" height="130" viewBox="0 0 100 130" fill="none" stroke="rgba(184,154,94,0.5)" stroke-width="0.8"><rect x="20" y="20" width="60" height="80" rx="3"/><path d="M35 20 L35 14 Q50 8 65 14 L65 20"/><line x1="30" y1="55" x2="70" y2="55"/></svg>`,
+  `<svg width="100" height="130" viewBox="0 0 100 130" fill="none" stroke="rgba(184,154,94,0.5)" stroke-width="0.8"><rect x="15" y="25" width="70" height="90" rx="2"/><line x1="15" y1="55" x2="85" y2="55"/><line x1="50" y1="25" x2="50" y2="55"/></svg>`,
+  `<svg width="100" height="130" viewBox="0 0 100 130" fill="none" stroke="rgba(184,154,94,0.5)" stroke-width="0.8"><path d="M15 60 Q15 20 50 15 Q85 20 85 60 Q85 100 50 115 Q15 100 15 60Z"/><line x1="50" y1="15" x2="50" y2="60"/></svg>`,
+  `<svg width="100" height="130" viewBox="0 0 100 130" fill="none" stroke="rgba(184,154,94,0.5)" stroke-width="0.8"><path d="M20 30 Q20 15 50 12 Q80 15 80 30 L80 115 L20 115 Z"/><line x1="35" y1="55" x2="65" y2="55"/></svg>`,
+];
+
+document.getElementById('featuredProducts').innerHTML = featured.map((p, i) => `
+  <div class="product-card">
+    <div class="product-img-wrap">
+      <div class="img-placeholder" style="background:${p.bg};width:100%;height:100%;display:flex;align-items:center;justify-content:center;">${svgs[i]}</div>
+      ${p.badge ? `<div class="product-badge badge-${p.badge}">${p.badge}</div>` : ''}
+      <div class="product-actions">
+        <button class="btn-add-bag" onclick="STAKKZ.addToCart({id:'${p.id}',name:'${p.name}',price:${p.price},color:'Black',bgColor:'${p.bg}'})">Add to Bag</button>
+        <button class="btn-wishlist" onclick="toggleWish(this,'${p.id}')"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></button>
+      </div>
+    </div>
+    <div class="product-info">
+      <p class="product-cat">${p.cat}</p>
+      <h3 class="product-name">${p.name}</h3>
+      <p class="product-desc">${p.desc}</p>
+      <p class="product-price">$${p.price.toLocaleString()}</p>
+      <div class="color-swatches">${p.colors.map((c,ci) => `<div class="swatch${ci===0?' active':''}" style="background:${c};${c==='#faf9f7'?'border-color:#ddd':''}"></div>`).join('')}</div>
+    </div>
+  </div>
+`).join('');
+</script>
+</body>
+</html>
